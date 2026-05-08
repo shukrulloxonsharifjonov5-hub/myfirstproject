@@ -1,0 +1,4597 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0" />
+    <title>Osh Bo'lsin — Milliy Taomlar Platformasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ════ CSS VARIABLES ════ */
+        :root {
+            --bg: #f8f9fc;
+            --bg2: #ffffff;
+            --card: #ffffff;
+            --border: #e8eaf0;
+            --border2: #c8ccd8;
+            --ink: #0a0c14;
+            --ink2: #1e2235;
+            --muted: #6b7290;
+            --dim: #b0b5cc;
+            --blue: #2563eb;
+            --blue2: #3b82f6;
+            --blue-light: #eff6ff;
+            --accent: #0f172a;
+            --green: #10b981;
+            --red: #ef4444;
+            --amber: #f59e0b;
+            --shadow: 0 2px 12px rgba(10, 12, 20, 0.08);
+            --shadow2: 0 8px 32px rgba(10, 12, 20, 0.12);
+            --shadow3: 0 20px 60px rgba(10, 12, 20, 0.15);
+            --r: 14px;
+            --r-sm: 8px;
+            --r-full: 999px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button {
+            font-family: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        option {
+            background: #fff;
+            color: var(--ink);
+        }
+
+        /* ════ SPLASH ════ */
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0a0c14;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .sp-logo {
+            font-size: 72px;
+            animation: spBounce 1s ease both;
+        }
+
+        .sp-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            margin-top: 16px;
+            animation: spFade 0.6s 0.4s both;
+        }
+
+        .sp-sub {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 6px;
+            animation: spFade 0.6s 0.6s both;
+        }
+
+        .sp-bar-wrap {
+            width: 200px;
+            height: 2px;
+            background: #1e293b;
+            border-radius: 2px;
+            margin-top: 32px;
+            overflow: hidden;
+            animation: spFade 0.4s 0.7s both;
+        }
+
+        .sp-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), #60a5fa);
+            animation: spLoad 2.2s 0.6s ease-out forwards;
+            width: 0;
+        }
+
+        #splash.out {
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        @keyframes spBounce {
+            from {
+                transform: translateY(-30px) scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: none;
+                opacity: 1;
+            }
+        }
+
+        @keyframes spFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes spLoad {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* ════ HEADER ════ */
+        .hdr {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(248, 249, 252, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hdr-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: #0a0c14;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .hdr-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hdr-search-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 360px;
+        }
+
+        @media(max-width:700px) {
+            .hdr-search-wrap {
+                display: none;
+            }
+        }
+
+        .hdr-search {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-full);
+            padding: 9px 16px 9px 38px;
+            font-size: 14px;
+            color: var(--ink);
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .hdr-search:focus {
+            border-color: var(--blue);
+            background: #fff;
+        }
+
+        .hdr-search-ico {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--r-full);
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--ink);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--blue-light);
+        }
+
+        .burger {
+            display: none;
+        }
+
+        @media(max-width:900px) {
+            .burger {
+                display: flex;
+            }
+
+            .hdr-nav {
+                display: none;
+            }
+        }
+
+        .hdr-nav {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-link {
+            padding: 8px 14px;
+            border-radius: var(--r-full);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        /* ════ MOBILE MENU ════ */
+        .mob-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 280px;
+            background: #fff;
+            z-index: 500;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0, 0.67, 0);
+            box-shadow: var(--shadow3);
+            border-left: 1px solid var(--border);
+        }
+
+        .mob-menu.open {
+            transform: none;
+        }
+
+        .mob-menu-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 499;
+            background: rgba(10, 12, 20, 0.4);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .mob-menu-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mob-menu-inner {
+            padding: 20px;
+        }
+
+        .mob-menu-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .mob-menu-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .mob-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .mob-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: var(--r);
+            margin-bottom: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .mob-nav-item:hover {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .mob-nav-item .ni {
+            font-size: 20px;
+        }
+
+        .mob-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 0;
+        }
+
+        .theme-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+        }
+
+        .theme-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .theme-btns {
+            display: flex;
+            gap: 4px;
+        }
+
+        .th-btn {
+            padding: 6px 12px;
+            border-radius: var(--r-full);
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .th-btn.on {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink);
+        }
+
+        /* ════ LAYOUT ════ */
+        .layout {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 12px 14px 100px;
+            }
+        }
+
+        /* ════ SIDEBAR ════ */
+        .sidebar {
+            position: sticky;
+            top: 72px;
+            align-self: start;
+            max-height: calc(100dvh - 84px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media(max-width:900px) {
+            .sidebar {
+                position: static;
+                max-height: none;
+                overflow: visible;
+            }
+        }
+
+        /* ════ CARD ════ */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        /* ════ INGREDIENT SEARCH ════ */
+        .ing-search-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .ing-search-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .ing-search {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 10px 12px;
+            color: var(--ink);
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .ing-search:focus {
+            border-color: var(--blue);
+            background: #fff;
+        }
+
+        .ing-search::placeholder {
+            color: var(--dim);
+        }
+
+        .cam-btn {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            background: var(--ink);
+            border-radius: var(--r-sm);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            transition: all 0.2s;
+        }
+
+        .cam-btn:hover {
+            background: var(--blue);
+        }
+
+        .ac-drop {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            z-index: 60;
+            background: #fff;
+            border: 1px solid var(--border2);
+            border-radius: var(--r);
+            box-shadow: var(--shadow2);
+            display: none;
+            overflow: hidden;
+        }
+
+        .ac-drop.open {
+            display: block;
+        }
+
+        .ac-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .ac-item:last-child {
+            border-bottom: none;
+        }
+
+        .ac-item:hover {
+            background: var(--bg);
+        }
+
+        .ac-em {
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .ac-name {
+            font-size: 14px;
+            font-weight: 600;
+            flex: 1;
+            color: var(--ink);
+        }
+
+        .ac-kcal {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .ac-cat {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* ════ PANTRY ════ */
+        .pantry-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .pantry-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .clear-btn {
+            font-size: 12px;
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .pantry-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 32px;
+        }
+
+        .pantry-hint {
+            font-size: 13px;
+            color: var(--dim);
+            padding: 4px 0;
+        }
+
+        .p-chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: var(--r-full);
+            animation: chipPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .chip-rm {
+            font-size: 15px;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.5);
+            transition: color 0.15s;
+        }
+
+        .chip-rm:hover {
+            color: #fff;
+        }
+
+        .quick-lbl {
+            font-size: 11px;
+            color: var(--dim);
+            margin: 10px 0 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+        }
+
+        .quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .q-chip {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: var(--r-full);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--muted);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .q-chip:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .q-chip.on {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        /* ════ FILTER ════ */
+        .filter-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .f-btn {
+            padding: 9px 12px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .f-btn.on {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        .f-btn:hover:not(.on) {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        /* ════ CATEGORY SLIDER — FIX: desktop flags visible ════ */
+        .cat-slider-wrap {
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+            background: var(--ink);
+            padding: 14px;
+        }
+
+        .cat-slider-track {
+            display: flex;
+            gap: 8px;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cat-slide {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 60px;
+        }
+
+        /* FIX: use text rendering for emoji flags on all platforms */
+        .cat-slide-flag {
+            font-size: 24px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            line-height: 1;
+            /* Force emoji rendering on Windows/Chrome */
+            font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+        }
+
+        .cat-slide.on .cat-slide-flag {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .cat-slide-name {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .cat-slide.on .cat-slide-name {
+            color: #fff;
+        }
+
+        .cat-dots {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .cat-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .cat-dot.on {
+            background: #fff;
+            width: 16px;
+            border-radius: 4px;
+        }
+
+        /* ════ CAL MINI ════ */
+        .cal-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cal-mini-ring {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .card:hover .cal-mini-ring {
+            transform: scale(1.05);
+        }
+
+        .cal-mini-info {
+            flex: 1;
+        }
+
+        .cal-mini-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
+        .cal-mini-lbl {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ════ MAIN ════ */
+        .main {
+            min-width: 0;
+        }
+
+        /* ════ HERO ════ */
+        .hero {
+            background: var(--ink);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: var(--r-full);
+            margin-bottom: 14px;
+        }
+
+        .hero-h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .hero-accent {
+            color: #60a5fa;
+        }
+
+        .hero-p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 360px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-stat-n {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: #60a5fa;
+            display: block;
+        }
+
+        .hero-stat-l {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-divider {
+            width: 1px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-dish {
+            position: absolute;
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.12;
+            animation: heroFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroFloat {
+            from {
+                transform: translateY(-50%) rotate(-4deg);
+            }
+
+            to {
+                transform: translateY(calc(-50% - 10px)) rotate(4deg);
+            }
+        }
+
+        @media(max-width:600px) {
+            .hero {
+                padding: 22px;
+            }
+
+            .hero-h1 {
+                font-size: 26px;
+            }
+
+            .hero-dish {
+                display: none;
+            }
+        }
+
+        /* ════ RECIPE CAROUSEL — NEW ════ */
+        .recipe-carousel-wrap {
+            position: relative;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--ink);
+            min-height: 200px;
+        }
+
+        .recipe-carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            flex-shrink: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 28px 32px;
+            gap: 24px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(0, 0, 0, 0) 60%);
+            pointer-events: none;
+        }
+
+        .carousel-emoji {
+            font-size: 96px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+            animation: carouselFloat 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes carouselFloat {
+            from {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            to {
+                transform: translateY(-10px) rotate(3deg);
+            }
+        }
+
+        .carousel-info {
+            flex: 1;
+            z-index: 1;
+        }
+
+        .carousel-country {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .carousel-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .carousel-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+            max-width: 360px;
+            margin-bottom: 16px;
+        }
+
+        .carousel-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .carousel-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: var(--r-full);
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .carousel-badge.kcal {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.3);
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .carousel-badge.time {
+            color: #60a5fa;
+            border-color: rgba(96, 165, 250, 0.3);
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .carousel-cta {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: var(--r-full);
+            transition: all 0.2s;
+        }
+
+        .carousel-slide:hover .carousel-cta {
+            background: #60a5fa;
+            color: #fff;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.on {
+            background: #fff;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        @media(max-width:600px) {
+            .carousel-slide {
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                min-height: 220px;
+            }
+
+            .carousel-emoji {
+                font-size: 64px;
+            }
+
+            .carousel-name {
+                font-size: 22px;
+            }
+        }
+
+        /* ════ TABS ════ */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.on {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .tab-btn:hover:not(.on) {
+            color: var(--ink);
+        }
+
+        /* ════ RESULTS BAR ════ */
+        .results-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            margin-bottom: 14px;
+        }
+
+        .results-count {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .results-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-left: 6px;
+        }
+
+        .sort-sel {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 5px 10px;
+            color: var(--muted);
+            font-size: 13px;
+            outline: none;
+        }
+
+        /* ════ FEATURED SCROLL ════ */
+        .feat-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+            margin-bottom: 24px;
+        }
+
+        .feat-card {
+            flex-shrink: 0;
+            width: 170px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow2);
+            border-color: var(--border2);
+        }
+
+        .feat-thumb {
+            height: 100px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+        }
+
+        .feat-flag {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            font-size: 16px;
+        }
+
+        .feat-kcal {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--amber);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 7px;
+            border-radius: var(--r-full);
+        }
+
+        .feat-body {
+            padding: 10px 12px;
+        }
+
+        .feat-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .feat-country {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .sect-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sect-badge {
+            font-size: 10px;
+            font-weight: 700;
+            background: #0a0c14;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: var(--r-full);
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* ════ RECIPE GRID ════ */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 14px;
+        }
+
+        @media(max-width:640px) {
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .rec-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow2);
+            border-color: var(--border2);
+        }
+
+        .rec-thumb {
+            height: 160px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 68px;
+            position: relative;
+        }
+
+        .rec-flag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+        }
+
+        .rec-kcal-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--amber);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 3px 9px;
+            border-radius: var(--r-full);
+        }
+
+        .rec-match-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: var(--r-full);
+        }
+
+        .mb-h {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--green);
+            color: var(--green);
+        }
+
+        .mb-m {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid var(--amber);
+            color: var(--amber);
+        }
+
+        .mb-l {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--red);
+            color: var(--red);
+        }
+
+        .rec-body {
+            padding: 14px;
+        }
+
+        .rec-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .rec-country {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .rec-pct-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .rec-track {
+            flex: 1;
+            height: 3px;
+            background: var(--bg);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .rec-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.8s ease;
+        }
+
+        .fill-h {
+            background: var(--green);
+        }
+
+        .fill-m {
+            background: var(--amber);
+        }
+
+        .fill-l {
+            background: var(--red);
+        }
+
+        .rec-pct-lbl {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .rec-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .rec-tag {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: var(--r-full);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .rec-miss {
+            font-size: 12px;
+            color: var(--dim);
+            margin-top: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rec-ok {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Search results highlight */
+        #searchResultsSection {
+            margin-bottom: 20px;
+        }
+
+        /* ════ MODAL ════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(0px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            pointer-events: none;
+            transition: background 0.3s, backdrop-filter 0.3s;
+        }
+
+        .modal-overlay.open {
+            background: rgba(10, 12, 20, 0.7);
+            backdrop-filter: blur(10px);
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            transform: translateY(30px) scale(0.97);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.3s;
+            max-height: 92dvh;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow3);
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: none;
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 10;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .modal-close:hover {
+            color: var(--ink);
+            border-color: var(--border2);
+        }
+
+        .modal-scroll {
+            overflow-y: auto;
+            max-height: 92dvh;
+            padding: 24px;
+        }
+
+        /* ════ RECIPE MODAL ════ */
+        .rm-max {
+            max-width: 720px;
+        }
+
+        .rm-hero {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .rm-emoji {
+            width: 88px;
+            height: 88px;
+            flex-shrink: 0;
+            background: var(--bg);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .rm-flag-row {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .rm-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .rm-meta {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .rm-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .rm-stat {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .rm-stat-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .rm-stat-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .rm-bar {
+            height: 3px;
+            background: #e8eaf0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .rm-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--blue);
+            transition: width 1s ease;
+        }
+
+        .rm-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .rm-heritage {
+            background: var(--bg);
+            border-left: 3px solid var(--blue);
+            border-radius: var(--r-sm);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .rm-ing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media(max-width:500px) {
+            .rm-ing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rm-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .rm-ing-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--bg);
+            border-radius: var(--r-sm);
+            padding: 10px 12px;
+        }
+
+        .rm-ing-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-have {
+            background: var(--green);
+        }
+
+        .dot-miss {
+            background: var(--dim);
+        }
+
+        .rm-ing-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .rm-ing-name.miss {
+            color: var(--dim);
+        }
+
+        .rm-ing-measure {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 700;
+            margin-top: 1px;
+        }
+
+        .rm-ing-cal {
+            font-size: 11px;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        .step-loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            padding: 10px 0;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-top-color: var(--blue);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .step-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            animation: spFade 0.3s both;
+        }
+
+        .step-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-text {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.75;
+            padding-top: 3px;
+        }
+
+        .nut-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nut-item {
+            background: var(--bg);
+            border-radius: var(--r-sm);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .nut-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--blue);
+            display: block;
+        }
+
+        .nut-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* ════ SCAN MODAL ════ */
+        .scan-max {
+            max-width: 480px;
+        }
+
+        .scan-body {
+            padding: 24px;
+        }
+
+        .scan-video-wrap {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        #camVideo {
+            width: 100%;
+            display: block;
+        }
+
+        .scan-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .scan-cross {
+            width: 150px;
+            height: 150px;
+            border: 2px solid #60a5fa;
+            border-radius: 12px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+        }
+
+        .scan-result-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .scan-result-box.ok {
+            background: #f0fdf4;
+            border-color: var(--green);
+        }
+
+        .scan-result-box.err {
+            background: #fef2f2;
+            border-color: var(--red);
+        }
+
+        .scan-result-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .scan-ing-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .scan-ing-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border-radius: var(--r-sm);
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+        }
+
+        .scan-ing-em {
+            font-size: 22px;
+        }
+
+        .scan-ing-info {
+            flex: 1;
+        }
+
+        .scan-ing-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .scan-ing-kcal {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .scan-ing-check {
+            font-size: 18px;
+            color: var(--green);
+        }
+
+        .scan-hint {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .scan-btn-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .scan-capture-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--ink);
+            border-radius: var(--r-sm);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .scan-capture-btn:hover {
+            background: var(--blue);
+        }
+
+        .scan-capture-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .scan-cancel-btn {
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        canvas#camCanvas {
+            display: none;
+        }
+
+        /* ════ CALORIE MODAL ════ */
+        .cal-max {
+            max-width: 580px;
+        }
+
+        .cal-header {
+            text-align: center;
+            padding: 28px 24px 16px;
+        }
+
+        .cal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .cal-sub {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .cal-input-row {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px 6px;
+            position: relative;
+        }
+
+        .cal-search {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 10px 12px;
+            color: var(--ink);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .cal-search:focus {
+            border-color: var(--blue);
+            background: #fff;
+        }
+
+        .cal-amount {
+            width: 76px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 10px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+            text-align: center;
+        }
+
+        .cal-add-btn {
+            padding: 10px 14px;
+            background: var(--ink);
+            border-radius: var(--r-sm);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.15s;
+        }
+
+        .cal-add-btn:hover {
+            background: var(--blue);
+        }
+
+        .cal-ac {
+            position: absolute;
+            top: 100%;
+            left: 20px;
+            right: 20px;
+            z-index: 10;
+            background: #fff;
+            border: 1px solid var(--border2);
+            border-radius: var(--r-sm);
+            box-shadow: var(--shadow2);
+            display: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .cal-ac.open {
+            display: block;
+        }
+
+        .cal-log-wrap {
+            padding: 0 20px;
+            margin-top: 10px;
+        }
+
+        .cal-log-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .cal-log-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cal-log {
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .cal-empty {
+            font-size: 13px;
+            color: var(--dim);
+            padding: 14px 0;
+            text-align: center;
+        }
+
+        .cal-li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--bg);
+            border-radius: var(--r-sm);
+            padding: 9px 11px;
+            animation: chipPop 0.25s both;
+        }
+
+        .cal-li-em {
+            font-size: 18px;
+        }
+
+        .cal-li-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cal-li-amount {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .cal-li-kcal {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 14px;
+            margin-right: 3px;
+        }
+
+        .cal-li-rm {
+            color: var(--dim);
+            font-size: 18px;
+            transition: color 0.15s;
+        }
+
+        .cal-li-rm:hover {
+            color: var(--red);
+        }
+
+        .cal-total-wrap {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .cal-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cal-total-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--blue);
+        }
+
+        .cal-macros {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .macro-item {
+            flex: 1;
+            background: var(--bg);
+            border-radius: var(--r-sm);
+            padding: 8px;
+            text-align: center;
+        }
+
+        .macro-val {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+        }
+
+        .macro-lbl {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .cal-pct-lbl {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .cal-track {
+            height: 7px;
+            background: var(--bg);
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .cal-fill {
+            height: 100%;
+            border-radius: 7px;
+            background: linear-gradient(90deg, var(--blue), #60a5fa);
+            transition: width 0.8s ease;
+        }
+
+        .week-chart-wrap {
+            padding: 0 20px 20px;
+        }
+
+        .week-chart-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .week-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 70px;
+        }
+
+        .wc-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .wc-fill {
+            width: 100%;
+            border-radius: 4px 4px 0 0;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: height 0.6s ease;
+            min-height: 3px;
+            cursor: pointer;
+        }
+
+        .wc-fill:hover {
+            opacity: 0.8;
+        }
+
+        .wc-fill.today {
+            background: linear-gradient(to top, var(--blue), #60a5fa);
+            border-color: var(--blue);
+        }
+
+        .wc-lbl {
+            font-size: 9px;
+            color: var(--dim);
+        }
+
+        .wc-val {
+            font-size: 8px;
+            color: var(--muted);
+        }
+
+        /* ════ STATS MODAL ════ */
+        .stats-max {
+            max-width: 660px;
+            overflow-y: auto;
+            max-height: 92dvh;
+        }
+
+        .stats-header {
+            text-align: center;
+            padding: 28px 24px 16px;
+        }
+
+        .stats-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .stats-period {
+            display: flex;
+            gap: 5px;
+            padding: 0 20px 16px;
+            flex-wrap: wrap;
+        }
+
+        .sp-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.2s;
+            min-width: 80px;
+        }
+
+        .sp-btn.on {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        /* NEW: Day food log in stats */
+        .day-log-section {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .day-log-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .day-log-total {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .day-log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .day-log-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border-radius: var(--r-sm);
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+        }
+
+        .day-log-em {
+            font-size: 16px;
+        }
+
+        .day-log-name {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .day-log-kcal {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .day-log-empty {
+            font-size: 13px;
+            color: var(--dim);
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        .stats-body {
+            padding: 0 20px 24px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width:500px) {
+            .stats-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .stat-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--blue);
+            display: block;
+        }
+
+        .stat-card-lbl {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .chart-lbl {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 100px;
+            margin-bottom: 18px;
+        }
+
+        .bc-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            height: 100%;
+            justify-content: flex-end;
+            cursor: pointer;
+        }
+
+        .bc-fill {
+            width: 100%;
+            border-radius: 4px 4px 0 0;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: height 0.7s ease;
+            min-height: 3px;
+        }
+
+        .bc-fill:hover {
+            opacity: 0.75;
+        }
+
+        .bc-fill.on {
+            background: linear-gradient(to top, var(--blue), #60a5fa);
+            border-color: var(--blue);
+        }
+
+        .bc-lbl {
+            font-size: 9px;
+            color: var(--dim);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .stats-table th {
+            text-align: left;
+            padding: 8px 10px;
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+            color: var(--ink);
+        }
+
+        .top-badge {
+            background: var(--ink);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--r-full);
+        }
+
+        /* ════ AI MODAL ════ */
+        .ai-max {
+            max-width: 660px;
+            overflow-y: auto;
+            max-height: 92dvh;
+        }
+
+        .ai-header {
+            text-align: center;
+            padding: 28px 24px 16px;
+        }
+
+        .ai-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .ai-sub {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .ai-profile {
+            padding: 0 20px 14px;
+        }
+
+        .ap-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .ap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media(max-width:500px) {
+            .ap-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .ap-field label {
+            font-size: 12px;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .ap-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 8px 10px;
+            color: var(--ink);
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .ap-input:focus {
+            border-color: var(--blue);
+        }
+
+        .ai-period {
+            display: flex;
+            gap: 6px;
+            padding: 0 20px 14px;
+        }
+
+        .period-btn {
+            flex: 1;
+            padding: 9px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .period-btn.on {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        .ai-gen-btn {
+            display: block;
+            width: calc(100% - 40px);
+            margin: 0 20px 16px;
+            padding: 13px;
+            border-radius: var(--r);
+            background: var(--ink);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .ai-gen-btn:hover {
+            background: var(--blue);
+        }
+
+        .ai-gen-btn.loading {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .ai-result {
+            padding: 0 20px 24px;
+        }
+
+        .ai-sec-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .ai-text {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .ai-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .ai-menu-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 12px;
+            text-align: center;
+            transition: box-shadow 0.2s;
+        }
+
+        .ai-menu-item:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .ai-menu-day {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+
+        .ai-menu-meal {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .ai-menu-cal {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 800;
+            background: var(--blue-light);
+            padding: 3px 8px;
+            border-radius: var(--r-full);
+            display: inline-block;
+        }
+
+        /* ════ PROFILE MODAL ════ */
+        .profile-max {
+            max-width: 620px;
+            overflow-y: auto;
+            max-height: 92dvh;
+        }
+
+        .pm-header {
+            text-align: center;
+            padding: 28px 24px 16px;
+        }
+
+        .pm-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 14px;
+        }
+
+        .pm-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .pm-sub {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .pm-section {
+            padding: 0 20px;
+            margin-bottom: 18px;
+        }
+
+        .pm-sect-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .pm-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .pm-stat {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .pm-stat-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--blue);
+            display: block;
+        }
+
+        .pm-stat-lbl {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .pm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .pm-field label {
+            font-size: 12px;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .pm-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 10px 12px;
+            color: var(--ink);
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .pm-input:focus {
+            border-color: var(--blue);
+            background: #fff;
+        }
+
+        .pm-prefs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .pref-chip {
+            padding: 7px 13px;
+            border-radius: var(--r-full);
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pref-chip.on {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
+
+        .pm-save-btn {
+            display: block;
+            width: calc(100% - 40px);
+            margin: 0 20px 24px;
+            padding: 13px;
+            border-radius: var(--r);
+            background: var(--ink);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .pm-save-btn:hover {
+            background: var(--blue);
+        }
+
+        /* ════ TOAST ════ */
+        #toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: var(--r-full);
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.3s;
+            white-space: nowrap;
+            box-shadow: var(--shadow2);
+        }
+
+        /* ════ BOTTOM NAV ════ */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 90;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+        }
+
+        @media(max-width:900px) {
+            .bottom-nav {
+                display: flex;
+            }
+        }
+
+        .bn-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--dim);
+            padding: 5px 0;
+            transition: color 0.2s;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .bn-item.on {
+            color: var(--blue);
+        }
+
+        .bn-icon {
+            font-size: 18px;
+            display: block;
+        }
+
+        /* ════ ANIMATIONS ════ */
+        @keyframes chipPop {
+            from {
+                transform: scale(0.2);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SPLASH -->
+    <div id="splash">
+        <div class="sp-logo">🍲</div>
+        <div class="sp-title">Osh Bo'lsin</div>
+        <div class="sp-sub">Milliy taomlar platformasi</div>
+        <div class="sp-bar-wrap">
+            <div class="sp-bar"></div>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+
+        <!-- HEADER -->
+        <header class="hdr">
+            <div class="hdr-inner">
+                <a class="brand" href="#" onclick="showHome();return false;">
+                    <div class="brand-icon">🍲</div>
+                    <div>
+                        <div class="brand-text">Osh Bo'lsin</div>
+                        <div class="brand-sub">Milliy taomlar platformasi</div>
+                    </div>
+                </a>
+
+                <!-- Desktop search — FIX: now filters recipes -->
+                <div class="hdr-search-wrap">
+                    <span class="hdr-search-ico">🔍</span>
+                    <input class="hdr-search" type="search" id="hdrSearch" placeholder="Taom yoki mahsulot qidiring…"
+                        autocomplete="off" oninput="globalSearch(this.value)"
+                        onkeydown="if(event.key==='Escape'){this.value='';globalSearch('')}" />
+                </div>
+
+                <div class="hdr-right">
+                    <nav class="hdr-nav">
+                        <button class="nav-link active" onclick="showHome()">🏠 Bosh sahifa</button>
+                        <button class="nav-link" onclick="openCalorieModal()">🔥 Kaloriya</button>
+                        <button class="nav-link" onclick="openStatsModal()">📊 Statistika</button>
+                        <button class="nav-link" onclick="openProfileModal()">👤 Profil</button>
+                        <button class="nav-link" onclick="openAiModal()">🤖 AI</button>
+                    </nav>
+                    <button class="icon-btn burger" onclick="openMobMenu()">☰</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MOBILE MENU -->
+        <div class="mob-menu-overlay" id="mobOverlay" onclick="closeMobMenu()"></div>
+        <aside class="mob-menu" id="mobMenu">
+            <div class="mob-menu-inner">
+                <div class="mob-menu-head">
+                    <div class="mob-menu-title">Menyu</div>
+                    <button class="mob-close" onclick="closeMobMenu()">✕</button>
+                </div>
+                <div class="mob-nav-item" onclick="showHome();closeMobMenu()"><span class="ni">🏠</span> Bosh sahifa
+                </div>
+                <div class="mob-nav-item" onclick="openCalorieModal();closeMobMenu()"><span class="ni">🔥</span>
+                    Kaloriya hisoblagich</div>
+                <div class="mob-nav-item" onclick="openStatsModal();closeMobMenu()"><span class="ni">📊</span>
+                    Statistika</div>
+                <div class="mob-nav-item" onclick="openAiModal();closeMobMenu()"><span class="ni">🤖</span> AI Maslahat
+                </div>
+                <div class="mob-nav-item" onclick="openProfileModal();closeMobMenu()"><span class="ni">👤</span>
+                    Profilim</div>
+                <div class="mob-divider"></div>
+                <div class="theme-row">
+                    <span class="theme-label">Rang rejimi</span>
+                    <div class="theme-btns">
+                        <button class="th-btn on" id="thLight" onclick="setTheme('light',this)">☀️ Kunduz</button>
+                        <button class="th-btn" id="thDark" onclick="setTheme('dark',this)">🌙 Tun</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- LAYOUT -->
+        <div class="layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="sidebar">
+
+                <!-- Scanner card -->
+                <div class="card">
+                    <div class="card-title">🔍 Mahsulot Skaneri</div>
+                    <div class="card-sub">Uyingizda bor mahsulotlarni kiriting</div>
+                    <div class="ing-search-wrap" id="searchWrap">
+                        <div class="ing-search-row">
+                            <input type="text" id="searchInput" class="ing-search" placeholder="Mahsulot qidirish…"
+                                autocomplete="off" />
+                            <button class="cam-btn" onclick="openCameraModal()" title="Kamera">📷</button>
+                        </div>
+                        <div class="ac-drop" id="acDrop"></div>
+                    </div>
+                    <div style="margin-bottom:12px">
+                        <div class="pantry-head">
+                            <span class="pantry-lbl">Mahsulotlarim</span>
+                            <button class="clear-btn" onclick="clearPantry()">Tozalash</button>
+                        </div>
+                        <div class="pantry-chips" id="pantryChips">
+                            <div class="pantry-hint">Mahsulot qo'shing 👇</div>
+                        </div>
+                    </div>
+                    <div class="quick-lbl">Tez qo'shish</div>
+                    <div class="quick-chips" id="quickChips"></div>
+                </div>
+
+                <!-- Filter card -->
+                <div class="card">
+                    <div class="card-title">🎯 Filtrlash</div>
+                    <div class="card-sub" style="margin-bottom:10px">Moslikka qarab filtrla</div>
+                    <div class="filter-btns">
+                        <button class="f-btn on" data-f="0" onclick="setFilter(0)">✓ Faqat mende bor</button>
+                        <button class="f-btn" data-f="1" onclick="setFilter(1)">~ 1–2 ta kam</button>
+                        <button class="f-btn" data-f="2" onclick="setFilter(2)">◈ Barcha moslar</button>
+                    </div>
+
+                    <!-- FIX: Country slider with emoji flags rendered properly -->
+                    <div class="card-title" style="margin-top:4px;margin-bottom:8px">🌍 Davlatlar</div>
+                    <div class="cat-slider-wrap" id="catSliderWrap">
+                        <div class="cat-slider-track" id="catTrack"></div>
+                        <div class="cat-dots" id="catDots"></div>
+                    </div>
+                </div>
+
+                <!-- Cal mini -->
+                <div class="card" style="cursor:pointer" onclick="openCalorieModal()">
+                    <div class="cal-mini">
+                        <div class="cal-mini-ring">🔥</div>
+                        <div class="cal-mini-info">
+                            <div class="cal-mini-num" id="sidebarCalTotal">0 kcal</div>
+                            <div class="cal-mini-lbl">Bugungi kaloriya</div>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- MAIN -->
+            <main class="main" id="mainContent">
+
+                <!-- HERO -->
+                <div class="hero" id="hero">
+                    <div class="hero-bg"></div>
+                    <div class="hero-dish">🍲</div>
+                    <div class="hero-tag">🌍 50+ Davlat · 200+ Retsept</div>
+                    <h1 class="hero-h1">Bugun nima<br><span class="hero-accent">pishirasiz?</span></h1>
+                    <p class="hero-p">Uyingizda bor mahsulotlarni kiriting — dunyo taomlarini kashf eting</p>
+                    <div class="hero-stats">
+                        <div><span class="hero-stat-n">50+</span><span class="hero-stat-l">Davlat</span></div>
+                        <div class="hero-divider"></div>
+                        <div><span class="hero-stat-n">200+</span><span class="hero-stat-l">Retsept</span></div>
+                        <div class="hero-divider"></div>
+                        <div><span class="hero-stat-n">AI</span><span class="hero-stat-l">Tavsiyalar</span></div>
+                    </div>
+                </div>
+
+                <!-- NEW: Recipe Carousel (auto-rotating, shown after hero) -->
+                <div id="recipeCarouselSection">
+                    <div class="sect-title">Taomlar dunyosi <span class="sect-badge">Har 5 soniyada</span></div>
+                    <div class="recipe-carousel-wrap">
+                        <div class="recipe-carousel-track" id="carouselTrack"></div>
+                        <div class="carousel-dots" id="carouselDots"></div>
+                    </div>
+                </div>
+
+                <!-- TABS -->
+                <div class="tabs" id="tabsRow" style="display:none">
+                    <button class="tab-btn on" onclick="switchTab('match',this)">🎯 Mos taomlar</button>
+                    <button class="tab-btn" onclick="switchTab('all',this)">🌍 Barcha taomlar</button>
+                    <button class="tab-btn" onclick="switchTab('featured',this)">⭐ Tavsiyalar</button>
+                </div>
+
+                <!-- FEATURED SECTION -->
+                <div id="featuredSection">
+                    <div class="sect-title">⭐ Tavsiya etilgan <span class="sect-badge">Oshpaz tanlovi</span></div>
+                    <div class="feat-scroll" id="featuredScroll"></div>
+
+                    <div class="sect-title">🔥 Bugun mashhur</div>
+                    <div class="feat-scroll" id="popularScroll"></div>
+
+                    <!-- NEW ROW 1: O'zbek taomlar -->
+                    <div class="sect-title" style="margin-top:4px">🇺🇿 O'zbek taomlar</div>
+                    <div class="feat-scroll" id="uzbekScroll"></div>
+
+                    <!-- NEW ROW 2: Dunyo taomlar -->
+                    <div class="sect-title" style="margin-top:4px">🌍 Dunyo taomlari</div>
+                    <div class="feat-scroll" id="worldScroll"></div>
+                </div>
+
+                <!-- SEARCH RESULTS section -->
+                <div id="searchResultsSection" style="display:none">
+                    <div class="sect-title" id="searchResultsTitle">🔍 Qidiruv natijalari</div>
+                    <div class="recipe-grid" id="searchResultsGrid"></div>
+                </div>
+
+                <!-- RESULTS BAR -->
+                <div class="results-bar" id="resultsBar" style="display:none">
+                    <div>
+                        <span class="results-count" id="resultsCount">0 ta taom</span>
+                        <span class="results-sub" id="resultsSub"></span>
+                    </div>
+                    <select class="sort-sel" id="sortSelect" onchange="renderRecipes()">
+                        <option value="match">Moslik bo'yicha</option>
+                        <option value="cal">Kaloriya bo'yicha</option>
+                        <option value="time">Vaqt bo'yicha</option>
+                    </select>
+                </div>
+
+                <div class="recipe-grid" id="recipeGrid"></div>
+            </main>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav">
+            <button class="bn-item on" id="bn0" onclick="mobNav('home',0)"><span class="bn-icon">🏠</span>Bosh</button>
+            <button class="bn-item" id="bn1" onclick="mobNav('scan',1)"><span class="bn-icon">🔍</span>Skaner</button>
+            <button class="bn-item" id="bn2" onclick="openCalorieModal()"><span
+                    class="bn-icon">🔥</span>Kaloriya</button>
+            <button class="bn-item" id="bn3" onclick="openStatsModal()"><span
+                    class="bn-icon">📊</span>Statistika</button>
+            <button class="bn-item" id="bn4" onclick="openAiModal()"><span class="bn-icon">🤖</span>AI</button>
+        </nav>
+
+    </div><!-- #app -->
+
+    <!-- ══ RECIPE MODAL ══ -->
+    <div class="modal-overlay" id="recipeModal" onclick="closeModal('recipeModal',event)" style="display:none">
+        <div class="modal-box rm-max">
+            <button class="modal-close" onclick="closeModal('recipeModal',null,true)">✕</button>
+            <div class="modal-scroll">
+                <div class="rm-hero">
+                    <div class="rm-emoji" id="rmEmoji"></div>
+                    <div>
+                        <div class="rm-flag-row" id="rmFlagRow"></div>
+                        <h2 class="rm-name" id="rmName"></h2>
+                        <div class="rm-meta" id="rmMeta"></div>
+                    </div>
+                </div>
+                <div class="rm-stats">
+                    <div class="rm-stat">
+                        <div class="rm-stat-lbl">Moslik</div>
+                        <div class="rm-stat-val" id="rmMatch" style="color:var(--blue)">—</div>
+                        <div class="rm-bar">
+                            <div id="rmBarFill" class="rm-bar-fill" style="width:0"></div>
+                        </div>
+                    </div>
+                    <div class="rm-stat">
+                        <div class="rm-stat-lbl">Kaloriya</div>
+                        <div class="rm-stat-val" id="rmCal" style="color:var(--amber)">—</div>
+                    </div>
+                    <div class="rm-stat">
+                        <div class="rm-stat-lbl">Vaqt</div>
+                        <div class="rm-stat-val" id="rmTime">—</div>
+                    </div>
+                </div>
+                <div class="rm-heritage" id="rmHeritage"></div>
+                <div style="margin-bottom:18px">
+                    <div class="rm-section-title">🧺 Ingrediyentlar</div>
+                    <div class="rm-ing-grid" id="rmIngList"></div>
+                </div>
+                <div style="margin-bottom:18px">
+                    <div class="rm-section-title">👨‍🍳 AI Pishirish bosqichlari</div>
+                    <div id="rmSteps"></div>
+                </div>
+                <div style="margin-bottom:24px">
+                    <div class="rm-section-title">📊 Ozuqaviy tarkib</div>
+                    <div class="nut-grid" id="rmNutrition"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ SCAN MODAL ══ -->
+    <div class="modal-overlay" id="cameraModal" onclick="closeCameraModal(event)" style="display:none">
+        <div class="modal-box scan-max">
+            <button class="modal-close" onclick="closeCameraModal(null,true)">✕</button>
+            <div class="scan-body">
+                <div class="card-title" style="margin-bottom:14px">📷 Mahsulotni skanerlash</div>
+                <div class="scan-video-wrap">
+                    <video id="camVideo" autoplay playsinline muted></video>
+                    <div class="scan-overlay">
+                        <div class="scan-cross"></div>
+                    </div>
+                </div>
+                <canvas id="camCanvas" style="display:none"></canvas>
+                <div class="scan-result-box" id="scanResult" style="display:none">
+                    <div class="scan-result-title" id="scanResultTitle"></div>
+                    <div class="scan-ing-list" id="scanIngList"></div>
+                </div>
+                <p class="scan-hint">Mahsulotni kameraga ko'rsating va "Skanerlash" tugmasini bosing</p>
+                <div class="scan-btn-row">
+                    <button class="scan-capture-btn" id="captureBtn" onclick="captureAndAnalyze()">📸
+                        Skanerlash</button>
+                    <button class="scan-cancel-btn" onclick="closeCameraModal(null,true)">Bekor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ CALORIE MODAL ══ -->
+    <div class="modal-overlay" id="calorieModal" onclick="closeModal('calorieModal',event)" style="display:none">
+        <div class="modal-box cal-max">
+            <button class="modal-close" onclick="closeModal('calorieModal',null,true)">✕</button>
+            <div class="cal-header">
+                <div style="font-size:44px;margin-bottom:10px">🔥</div>
+                <h2 class="cal-title">Kaloriya Hisoblagich</h2>
+                <p class="cal-sub">Mahsulotlar va taomlarning kaloriyasini hisoblang</p>
+            </div>
+            <div class="cal-input-row" style="position:relative">
+                <input type="text" id="calSearchInput" class="cal-search" placeholder="Mahsulot yoki taom nomi…"
+                    autocomplete="off" />
+                <input type="number" id="calAmount" class="cal-amount" placeholder="g" value="100" min="1" />
+                <button class="cal-add-btn" onclick="addCalItem()">Qo'sh</button>
+                <div class="cal-ac" id="calAc"></div>
+            </div>
+            <div class="cal-log-wrap">
+                <div class="cal-log-head">
+                    <span class="cal-log-title">Bugungi jurnal</span>
+                    <button class="clear-btn" onclick="clearCalLog()">Tozalash</button>
+                </div>
+                <div class="cal-log" id="calLog">
+                    <div class="cal-empty">Hech narsa qo'shilmagan.</div>
+                </div>
+            </div>
+            <div class="cal-total-wrap">
+                <div class="cal-total-row">
+                    <span style="font-size:15px;font-weight:700">Jami kaloriya</span>
+                    <span class="cal-total-val" id="calTotal">0 kcal</span>
+                </div>
+                <div class="cal-macros" id="calMacros"></div>
+                <div class="cal-pct-lbl"><span>Kunlik me'yor (2000 kcal)</span><span id="calPct">0%</span></div>
+                <div class="cal-track">
+                    <div class="cal-fill" id="calFill" style="width:0"></div>
+                </div>
+            </div>
+            <div class="week-chart-wrap">
+                <div class="week-chart-title">📅 Haftalik tahlil</div>
+                <div class="week-chart" id="weekChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ STATS MODAL ══ -->
+    <div class="modal-overlay" id="statsModal" onclick="closeModal('statsModal',event)" style="display:none">
+        <div class="modal-box stats-max">
+            <button class="modal-close" onclick="closeModal('statsModal',null,true)">✕</button>
+            <div class="stats-header">
+                <div style="font-size:44px;margin-bottom:10px">📊</div>
+                <h2 class="stats-title">Statistika</h2>
+                <p style="font-size:14px;color:var(--muted)">Ovqatlanish va faollik tahlili</p>
+            </div>
+            <div class="stats-period">
+                <button class="sp-btn on" onclick="setStatsPeriod('kun0',this)" id="spBtn0">Bugun</button>
+                <button class="sp-btn" onclick="setStatsPeriod('kun1',this)" id="spBtn1">Kecha</button>
+                <button class="sp-btn" onclick="setStatsPeriod('kun2',this)" id="spBtn2">2 kun oldin</button>
+                <button class="sp-btn" onclick="setStatsPeriod('haftalik',this)">Haftalik</button>
+            </div>
+            <!-- NEW: day-specific food log -->
+            <div id="statsDayLog" style="padding:0 20px 12px"></div>
+            <div class="stats-body">
+                <div class="stats-cards" id="statsCardsRow"></div>
+                <div class="chart-lbl">📈 Kaloriya grafigi</div>
+                <div class="bar-chart" id="statsBarChart"></div>
+                <div class="chart-lbl">🏆 Ko'p ko'rilgan taomlar</div>
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Taom</th>
+                            <th>Ko'rishlar</th>
+                            <th>Kaloriya</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statsTopRecipes"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ AI MODAL ══ -->
+    <div class="modal-overlay" id="aiModal" onclick="closeModal('aiModal',event)" style="display:none">
+        <div class="modal-box ai-max">
+            <button class="modal-close" onclick="closeModal('aiModal',null,true)">✕</button>
+            <div class="ai-header">
+                <div style="font-size:44px;margin-bottom:10px">🤖</div>
+                <h2 class="ai-title">AI Oziqlanish Maslahatchisi</h2>
+                <p class="ai-sub">Profilingizga asoslanib shaxsiy tavsiyalar</p>
+            </div>
+            <fieldset class="ai-profile" style="border:none;padding:0">
+                <legend class="ap-title">Profilingiz</legend>
+                <div class="ap-grid">
+                    <div class="ap-field"><label for="apAge">Yosh</label><input type="number" id="apAge" value="25"
+                            min="10" max="100" class="ap-input" /></div>
+                    <div class="ap-field"><label for="apWeight">Vazn (kg)</label><input type="number" id="apWeight"
+                            value="70" min="30" max="200" class="ap-input" /></div>
+                    <div class="ap-field"><label for="apHeight">Bo'y (sm)</label><input type="number" id="apHeight"
+                            value="170" min="100" max="220" class="ap-input" /></div>
+                    <div class="ap-field"><label for="apGender">Jins</label><select id="apGender" class="ap-input">
+                            <option value="erkak">Erkak</option>
+                            <option value="ayol">Ayol</option>
+                        </select></div>
+                    <div class="ap-field"><label for="apGoal">Maqsad</label><select id="apGoal" class="ap-input">
+                            <option>Sog'lom hayot</option>
+                            <option>Vazn kamaytirish</option>
+                            <option>Vazn oshirish</option>
+                            <option>Sport</option>
+                        </select></div>
+                    <div class="ap-field"><label for="apActivity">Faollik</label><select id="apActivity"
+                            class="ap-input">
+                            <option>Past</option>
+                            <option selected>O'rta</option>
+                            <option>Yuqori</option>
+                        </select></div>
+                </div>
+            </fieldset>
+            <div class="ai-period">
+                <button class="period-btn on" onclick="setPeriod('kunlik',this)">Kunlik</button>
+                <button class="period-btn" onclick="setPeriod('haftalik',this)">Haftalik</button>
+                <button class="period-btn" onclick="setPeriod('oylik',this)">Oylik</button>
+            </div>
+            <button class="ai-gen-btn" onclick="generateAiAdvice()"><span id="aiGenLabel">✨ AI Tavsiya
+                    Olish</span></button>
+            <div class="ai-result" id="aiResult"></div>
+        </div>
+    </div>
+
+    <!-- ══ PROFILE MODAL ══ -->
+    <div class="modal-overlay" id="profileModal" onclick="closeModal('profileModal',event)" style="display:none">
+        <div class="modal-box profile-max">
+            <button class="modal-close" onclick="closeModal('profileModal',null,true)">✕</button>
+            <div class="pm-header">
+                <div class="pm-avatar">👤</div>
+                <h2 class="pm-title">Mening Profilim</h2>
+                <p class="pm-sub">Shaxsiy ma'lumotlarni kiriting</p>
+            </div>
+            <div class="pm-section">
+                <div class="pm-sect-title">📊 Statistika</div>
+                <div class="pm-stats-grid">
+                    <div class="pm-stat"><span class="pm-stat-val" id="pmStatRecipes">0</span>
+                        <div class="pm-stat-lbl">Ko'rilgan</div>
+                    </div>
+                    <div class="pm-stat"><span class="pm-stat-val" id="pmStatPantry">0</span>
+                        <div class="pm-stat-lbl">Mahsulot</div>
+                    </div>
+                    <div class="pm-stat"><span class="pm-stat-val" id="pmStatCal">0</span>
+                        <div class="pm-stat-lbl">Bugungi kcal</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pm-section">
+                <div class="pm-sect-title">👤 Shaxsiy ma'lumotlar</div>
+                <div class="pm-grid">
+                    <div class="pm-field"><label for="pmName">Ism</label><input type="text" id="pmName" class="pm-input"
+                            placeholder="Ismingiz" /></div>
+                    <div class="pm-field"><label for="pmAge">Yosh</label><input type="number" id="pmAge"
+                            class="pm-input" value="25" /></div>
+                    <div class="pm-field"><label for="pmWeight">Vazn (kg)</label><input type="number" id="pmWeight"
+                            class="pm-input" value="70" /></div>
+                    <div class="pm-field"><label for="pmHeight">Bo'y (sm)</label><input type="number" id="pmHeight"
+                            class="pm-input" value="170" /></div>
+                </div>
+            </div>
+            <div class="pm-section">
+                <div class="pm-sect-title">🎯 Maqsad</div>
+                <div class="pm-prefs" id="goalPrefs">
+                    <button class="pref-chip on" onclick="togglePref(this)">🥗 Sog'lom hayot</button>
+                    <button class="pref-chip" onclick="togglePref(this)">⚖️ Vazn kamaytirish</button>
+                    <button class="pref-chip" onclick="togglePref(this)">💪 Vazn oshirish</button>
+                    <button class="pref-chip" onclick="togglePref(this)">🏃 Sport</button>
+                </div>
+            </div>
+            <div class="pm-section">
+                <div class="pm-sect-title">🚫 Allergiyalar</div>
+                <div class="pm-prefs" id="allergyPrefs">
+                    <button class="pref-chip" onclick="togglePref(this)">🥜 Yong'oq</button>
+                    <button class="pref-chip" onclick="togglePref(this)">🥛 Sut</button>
+                    <button class="pref-chip" onclick="togglePref(this)">🌾 Gluten</button>
+                    <button class="pref-chip" onclick="togglePref(this)">🐟 Baliq</button>
+                    <button class="pref-chip" onclick="togglePref(this)">🥚 Tuxum</button>
+                </div>
+            </div>
+            <button class="pm-save-btn" onclick="saveProfile()">✓ Saqlash</button>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+<script>/* ════ INGREDIENTS DATABASE ════ */
+    const INGREDIENTS_DB = [
+        { n: "Tuxum", e: "🥚", c: "Oqsil", kcal: 155, prot: 13, fat: 11, carb: 1, unit: "dona (50g)" },
+        { n: "Tovuq", e: "🍗", c: "Go'sht", kcal: 165, prot: 31, fat: 3.6, carb: 0, unit: "100g" },
+        { n: "Tovuq ko'kragi", e: "🍗", c: "Go'sht", kcal: 165, prot: 31, fat: 3.6, carb: 0, unit: "100g" },
+        { n: "Mol go'shti", e: "🥩", c: "Go'sht", kcal: 250, prot: 26, fat: 17, carb: 0, unit: "100g" },
+        { n: "Qo'y go'shti", e: "🥩", c: "Go'sht", kcal: 294, prot: 25, fat: 21, carb: 0, unit: "100g" },
+        { n: "Baliq", e: "🐟", c: "Dengiz", kcal: 136, prot: 22, fat: 5, carb: 0, unit: "100g" },
+        { n: "Losos", e: "🐟", c: "Dengiz", kcal: 208, prot: 20, fat: 13, carb: 0, unit: "100g" },
+        { n: "Krevetek", e: "🦐", c: "Dengiz", kcal: 99, prot: 24, fat: 0.3, carb: 0.2, unit: "100g" },
+        { n: "Sut", e: "🥛", c: "Sut", kcal: 61, prot: 3.2, fat: 3.3, carb: 4.8, unit: "100ml" },
+        { n: "Sariyog'", e: "🧈", c: "Yog'", kcal: 717, prot: 0.9, fat: 81, carb: 0.1, unit: "100g" },
+        { n: "Qatiq", e: "🫙", c: "Sut", kcal: 59, prot: 3.5, fat: 3.3, carb: 4.7, unit: "100g" },
+        { n: "Qaymoq", e: "🥛", c: "Sut", kcal: 340, prot: 2.1, fat: 36, carb: 3.4, unit: "100ml" },
+        { n: "Pishloq", e: "🧀", c: "Sut", kcal: 402, prot: 25, fat: 33, carb: 1.3, unit: "100g" },
+        { n: "Tvorog", e: "🧀", c: "Sut", kcal: 98, prot: 11, fat: 4, carb: 3, unit: "100g" },
+        { n: "Qo'ziqorin", e: "🍄", c: "Sabzavot", kcal: 22, prot: 3.1, fat: 0.3, carb: 3.3, unit: "100g" },
+        { n: "Un", e: "🌾", c: "Don", kcal: 364, prot: 10, fat: 1, carb: 76, unit: "100g" },
+        { n: "Guruch", e: "🍚", c: "Don", kcal: 130, prot: 2.7, fat: 0.3, carb: 28, unit: "100g" },
+        { n: "Makaron", e: "🍝", c: "Don", kcal: 158, prot: 5.8, fat: 0.9, carb: 31, unit: "100g" },
+        { n: "Non", e: "🍞", c: "Don", kcal: 265, prot: 9, fat: 3.2, carb: 49, unit: "100g" },
+        { n: "Pomidor", e: "🍅", c: "Sabzavot", kcal: 18, prot: 0.9, fat: 0.2, carb: 3.9, unit: "100g" },
+        { n: "Kartoshka", e: "🥔", c: "Sabzavot", kcal: 77, prot: 2, fat: 0.1, carb: 17, unit: "100g" },
+        { n: "Piyoz", e: "🧅", c: "Sabzavot", kcal: 40, prot: 1.1, fat: 0.1, carb: 9.3, unit: "100g" },
+        { n: "Sarimsoq", e: "🧄", c: "Sabzavot", kcal: 149, prot: 6.4, fat: 0.5, carb: 33, unit: "100g" },
+        { n: "Sabzi", e: "🥕", c: "Sabzavot", kcal: 41, prot: 0.9, fat: 0.2, carb: 10, unit: "100g" },
+        { n: "Baqlajon", e: "🍆", c: "Sabzavot", kcal: 25, prot: 1, fat: 0.2, carb: 6, unit: "100g" },
+        { n: "Bulg'or qalampiri", e: "🫑", c: "Sabzavot", kcal: 31, prot: 1, fat: 0.3, carb: 6, unit: "100g" },
+        { n: "Kabachok", e: "🥒", c: "Sabzavot", kcal: 17, prot: 1.2, fat: 0.3, carb: 3.1, unit: "100g" },
+        { n: "Ismaloq", e: "🥬", c: "Sabzavot", kcal: 23, prot: 2.9, fat: 0.4, carb: 3.6, unit: "100g" },
+        { n: "Karam", e: "🥬", c: "Sabzavot", kcal: 25, prot: 1.3, fat: 0.1, carb: 6, unit: "100g" },
+        { n: "Bodring", e: "🥒", c: "Sabzavot", kcal: 15, prot: 0.7, fat: 0.1, carb: 3.6, unit: "100g" },
+        { n: "Lavlagi", e: "🟣", c: "Sabzavot", kcal: 43, prot: 1.6, fat: 0.2, carb: 10, unit: "100g" },
+        { n: "Brokkoli", e: "🥦", c: "Sabzavot", kcal: 34, prot: 2.8, fat: 0.4, carb: 7, unit: "100g" },
+        { n: "Limon", e: "🍋", c: "Meva", kcal: 29, prot: 1.1, fat: 0.3, carb: 9.3, unit: "100g" },
+        { n: "Olma", e: "🍎", c: "Meva", kcal: 52, prot: 0.3, fat: 0.2, carb: 14, unit: "100g" },
+        { n: "Banan", e: "🍌", c: "Meva", kcal: 89, prot: 1.1, fat: 0.3, carb: 23, unit: "100g" },
+        { n: "Avokado", e: "🥑", c: "Meva", kcal: 160, prot: 2, fat: 15, carb: 9, unit: "100g" },
+        { n: "Mango", e: "🥭", c: "Meva", kcal: 65, prot: 0.5, fat: 0.3, carb: 17, unit: "100g" },
+        { n: "Kokos suti", e: "🥥", c: "Sut", kcal: 230, prot: 2.3, fat: 24, carb: 5.5, unit: "100ml" },
+        { n: "Nohut", e: "🫘", c: "Dukkakli", kcal: 364, prot: 19, fat: 6, carb: 61, unit: "100g" },
+        { n: "Loviya", e: "🫘", c: "Dukkakli", kcal: 127, prot: 8.7, fat: 0.5, carb: 23, unit: "100g" },
+        { n: "Zaytun yog'i", e: "🫙", c: "Yog'", kcal: 884, prot: 0, fat: 100, carb: 0, unit: "100ml" },
+        { n: "O'simlik yog'i", e: "🫙", c: "Yog'", kcal: 900, prot: 0, fat: 100, carb: 0, unit: "100ml" },
+        { n: "Tuz", e: "🧂", c: "Ziravorlar", kcal: 0, prot: 0, fat: 0, carb: 0, unit: "1 osh.q." },
+        { n: "Qalampir", e: "🌶️", c: "Ziravorlar", kcal: 40, prot: 2, fat: 0.4, carb: 9, unit: "100g" },
+        { n: "Zira", e: "🌱", c: "Ziravorlar", kcal: 375, prot: 18, fat: 22, carb: 44, unit: "100g" },
+        { n: "Paprika", e: "🧡", c: "Ziravorlar", kcal: 282, prot: 14, fat: 13, carb: 54, unit: "100g" },
+        { n: "Zerdeçal", e: "🟡", c: "Ziravorlar", kcal: 354, prot: 8, fat: 10, carb: 65, unit: "100g" },
+        { n: "Zanjabil", e: "🫚", c: "Ziravorlar", kcal: 80, prot: 1.8, fat: 0.8, carb: 18, unit: "100g" },
+        { n: "Koriander", e: "🌿", c: "O't", kcal: 23, prot: 2.1, fat: 0.5, carb: 3.7, unit: "100g" },
+        { n: "Maydanoz", e: "🌿", c: "O't", kcal: 36, prot: 3, fat: 0.8, carb: 6.3, unit: "100g" },
+        { n: "Reyhan", e: "🌿", c: "O't", kcal: 23, prot: 3.2, fat: 0.6, carb: 2.7, unit: "100g" },
+        { n: "Qorabiber", e: "⚫", c: "Ziravorlar", kcal: 251, prot: 10, fat: 3.3, carb: 64, unit: "100g" },
+        { n: "Soya sousi", e: "🫗", c: "Sous", kcal: 53, prot: 8.1, fat: 0.1, carb: 4.9, unit: "100ml" },
+        { n: "Tomat pastasi", e: "🍅", c: "Sous", kcal: 82, prot: 4.3, fat: 0.4, carb: 18, unit: "100g" },
+        { n: "Shakar", e: "🍬", c: "Shirin", kcal: 387, prot: 0, fat: 0, carb: 100, unit: "100g" },
+        { n: "Asal", e: "🍯", c: "Shirin", kcal: 304, prot: 0.3, fat: 0, carb: 82, unit: "100g" },
+        { n: "Yong'oq", e: "🥜", c: "Yong'oq", kcal: 654, prot: 15, fat: 65, carb: 14, unit: "100g" },
+        { n: "Kunjut", e: "🌱", c: "Urug'", kcal: 573, prot: 18, fat: 50, carb: 23, unit: "100g" },
+        { n: "Tofu", e: "🧀", c: "Sut", kcal: 76, prot: 8, fat: 4.8, carb: 1.9, unit: "100g" },
+        { n: "Xamirturush", e: "🌾", c: "Don", kcal: 325, prot: 52, fat: 7.6, carb: 41, unit: "100g" },
+    ];
+
+    const QUICK_ADD = [
+        "Tuxum", "Un", "Tuz", "Zaytun yog'i", "Sarimsoq", "Piyoz",
+        "Guruch", "Sariyog'", "Sut", "Shakar", "Pomidor", "Kartoshka",
+        "Tovuq", "Mol go'shti", "Sabzi", "Qatiq", "Maydanoz", "Koriander"
+    ];
+
+    const COUNTRIES = [
+        { name: "O'zbekiston", flag: "🇺🇿" },
+        { name: "Italiya", flag: "🇮🇹" },
+        { name: "Hindiston", flag: "🇮🇳" },
+        { name: "Tailand", flag: "🇹🇭" },
+        { name: "Marokash", flag: "🇲🇦" },
+        { name: "Fransiya", flag: "🇫🇷" },
+        { name: "Tunis", flag: "🇹🇳" },
+        { name: "Ukraina", flag: "🇺🇦" },
+        { name: "Livan", flag: "🇱🇧" },
+    ];
+
+    const RECIPES = [
+        {
+            id: 1, name: "Osh (Plov)", country: "O'zbekiston", flag: "🇺🇿", emoji: "🍚",
+            time: "90 daq", timeMin: 90, diff: "O'rta", cal: 420, prot: 18, fat: 16, carb: 52,
+            featured: true, popular: true,
+            heritage: "O'zbek plovi — Markaziy Osiyoning buyuk taomi. UNESCO tomonidan nomoddiy meros sifatida tan olingan (2016).",
+            ingredients: [
+                { n: "Guruch", m: "500g" }, { n: "Mol go'shti", m: "500g" }, { n: "Sabzi", m: "500g" },
+                { n: "Piyoz", m: "3 dona" }, { n: "O'simlik yog'i", m: "150ml" }, { n: "Zira", m: "1 osh.q." },
+                { n: "Tuz", m: "1.5 ch.q." }, { n: "Sarimsoq", m: "1 bosh" }
+            ]
+        },
+        {
+            id: 2, name: "Manti", country: "O'zbekiston", flag: "🇺🇿", emoji: "🥟",
+            time: "70 daq", timeMin: 70, diff: "O'rta", cal: 320, prot: 16, fat: 12, carb: 38,
+            featured: true, popular: false,
+            heritage: "Manti — Markaziy Osiyoning eng sevimli bug'da pishiriladigan taomi. Ipak Yo'li orqali tarqalgan.",
+            ingredients: [
+                { n: "Un", m: "500g" }, { n: "Tuxum", m: "2 dona" }, { n: "Mol go'shti", m: "400g" },
+                { n: "Piyoz", m: "4 dona" }, { n: "Tuz", m: "1 ch.q." }, { n: "Qatiq", m: "200g" },
+                { n: "Zira", m: "1 ch.q." }, { n: "Sariyog'", m: "50g" }
+            ]
+        },
+        {
+            id: 3, name: "Samsa", country: "O'zbekiston", flag: "🇺🇿", emoji: "🥐",
+            time: "60 daq", timeMin: 60, diff: "O'rta", cal: 380, prot: 14, fat: 18, carb: 42,
+            featured: false, popular: true,
+            heritage: "Samsa — Markaziy Osiyoning ko'cha taomlari shohi. Tandirda pishiriladi.",
+            ingredients: [
+                { n: "Un", m: "500g" }, { n: "Sariyog'", m: "200g" }, { n: "Mol go'shti", m: "400g" },
+                { n: "Piyoz", m: "3 dona" }, { n: "Tuz", m: "1 ch.q." }, { n: "Zira", m: "1 ch.q." },
+                { n: "Qalampir", m: "0.5 ch.q." }, { n: "Tuxum", m: "1 dona" }
+            ]
+        },
+        {
+            id: 4, name: "Lag'mon", country: "O'zbekiston", flag: "🇺🇿", emoji: "🍜",
+            time: "75 daq", timeMin: 75, diff: "O'rta", cal: 360, prot: 20, fat: 14, carb: 40,
+            featured: true, popular: true,
+            heritage: "Uyg'ur xalqidan kelib chiqqan lag'mon Markaziy Osiyo bo'ylab tarqalgan. Qo'lda cho'zilgan xamir — bu san'at.",
+            ingredients: [
+                { n: "Un", m: "400g" }, { n: "Tuxum", m: "2 dona" }, { n: "Mol go'shti", m: "400g" },
+                { n: "Piyoz", m: "2 dona" }, { n: "Pomidor", m: "3 dona" }, { n: "Bulg'or qalampiri", m: "2 dona" },
+                { n: "Sarimsoq", m: "4 tish" }, { n: "Zaytun yog'i", m: "50ml" },
+                { n: "Tuz", m: "1 ch.q." }, { n: "Zira", m: "1 ch.q." }
+            ]
+        },
+        {
+            id: 5, name: "Chuchvara", country: "O'zbekiston", flag: "🇺🇿", emoji: "🫕",
+            time: "60 daq", timeMin: 60, diff: "Oson", cal: 280, prot: 14, fat: 10, carb: 34,
+            featured: false, popular: false,
+            heritage: "Chuchvara — o'zbek milliy oshpazligining inchin taomi. Suvda yoki sho'rvada pishiriladi.",
+            ingredients: [
+                { n: "Un", m: "400g" }, { n: "Tuxum", m: "2 dona" }, { n: "Mol go'shti", m: "300g" },
+                { n: "Piyoz", m: "2 dona" }, { n: "Tuz", m: "1 ch.q." }, { n: "Qatiq", m: "200g" }
+            ]
+        },
+        {
+            id: 6, name: "Shakshuka", country: "Tunis", flag: "🇹🇳", emoji: "🍳",
+            time: "25 daq", timeMin: 25, diff: "Oson", cal: 210, prot: 12, fat: 14, carb: 10,
+            featured: true, popular: true,
+            heritage: "Shakshuka — Shimoliy Afrikadan kelib chiqqan taom. Ziravorlarda dimlab pishirilgan tuxum.",
+            ingredients: [
+                { n: "Tuxum", m: "4 dona" }, { n: "Pomidor", m: "6 dona" }, { n: "Piyoz", m: "1 dona" },
+                { n: "Sarimsoq", m: "3 tish" }, { n: "Bulg'or qalampiri", m: "1 dona" },
+                { n: "Zira", m: "1 ch.q." }, { n: "Paprika", m: "1 ch.q." },
+                { n: "Zaytun yog'i", m: "3 osh.q." }, { n: "Tuz", m: "ta'mga qarab" }
+            ]
+        },
+        {
+            id: 7, name: "Spaghetti Aglio e Olio", country: "Italiya", flag: "🇮🇹", emoji: "🍝",
+            time: "20 daq", timeMin: 20, diff: "Oson", cal: 420, prot: 12, fat: 18, carb: 55,
+            featured: false, popular: true,
+            heritage: "Neapoldan chiqqan bu taom italyan oshxonasining toji. Faqat ombordagi mahsulotlar bilan.",
+            ingredients: [
+                { n: "Makaron", m: "400g" }, { n: "Sarimsoq", m: "6 tish" }, { n: "Zaytun yog'i", m: "80ml" },
+                { n: "Maydanoz", m: "bir dasta" }, { n: "Tuz", m: "ta'mga qarab" },
+                { n: "Qalampir", m: "ta'mga qarab" }
+            ]
+        },
+        {
+            id: 8, name: "Chicken Tagine", country: "Marokash", flag: "🇲🇦", emoji: "🫕",
+            time: "60 daq", timeMin: 60, diff: "O'rta", cal: 340, prot: 28, fat: 16, carb: 18,
+            featured: true, popular: false,
+            heritage: "Tagine asrlar davomida Marokash taomini shakllantirgan. Limon va zaytun — Ipak Yo'li ta'siri.",
+            ingredients: [
+                { n: "Tovuq", m: "1 kg" }, { n: "Piyoz", m: "2 dona" }, { n: "Sarimsoq", m: "4 tish" },
+                { n: "Zanjabil", m: "1 ch.q." }, { n: "Zira", m: "1 ch.q." }, { n: "Zerdeçal", m: "0.5 ch.q." },
+                { n: "Limon", m: "1 dona" }, { n: "Zaytun yog'i", m: "3 osh.q." },
+                { n: "Tuz", m: "ta'mga qarab" }, { n: "Koriander", m: "bir dasta" }
+            ]
+        },
+        {
+            id: 9, name: "Green Curry", country: "Tailand", flag: "🇹🇭", emoji: "🍛",
+            time: "30 daq", timeMin: 30, diff: "Oson", cal: 380, prot: 22, fat: 24, carb: 18,
+            featured: false, popular: true,
+            heritage: "Tailand yashil karri — dunyodagi eng xushbo'y eksport mahsulotlaridan biri.",
+            ingredients: [
+                { n: "Tovuq", m: "500g" }, { n: "Kokos suti", m: "400ml" }, { n: "Sarimsoq", m: "3 tish" },
+                { n: "Zanjabil", m: "2 sm" }, { n: "Reyhan", m: "bir dasta" }, { n: "Qalampir", m: "2 dona" },
+                { n: "Guruch", m: "300g" }, { n: "Tuz", m: "ta'mga qarab" }
+            ]
+        },
+        {
+            id: 10, name: "Palak Paneer", country: "Hindiston", flag: "🇮🇳", emoji: "🥘",
+            time: "40 daq", timeMin: 40, diff: "O'rta", cal: 280, prot: 14, fat: 18, carb: 16,
+            featured: true, popular: false,
+            heritage: "Shimoliy Hindistonning Mug'al oshxonasidan kelib chiqqan yorqin yashil taom.",
+            ingredients: [
+                { n: "Ismaloq", m: "500g" }, { n: "Pishloq", m: "200g" }, { n: "Piyoz", m: "2 dona" },
+                { n: "Sarimsoq", m: "4 tish" }, { n: "Zanjabil", m: "1 sm" }, { n: "Zira", m: "1 ch.q." },
+                { n: "Zerdeçal", m: "0.5 ch.q." }, { n: "Qaymoq", m: "50ml" },
+                { n: "Tuz", m: "ta'mga qarab" }, { n: "Sariyog'", m: "2 osh.q." }
+            ]
+        },
+        {
+            id: 11, name: "Ratatouille", country: "Fransiya", flag: "🇫🇷", emoji: "🥘",
+            time: "55 daq", timeMin: 55, diff: "O'rta", cal: 150, prot: 4, fat: 8, carb: 18,
+            featured: false, popular: false,
+            heritage: "Provans kentidagi dehqonlar taomi. Yozgi sabzavotlardan tayyorlanadi.",
+            ingredients: [
+                { n: "Baqlajon", m: "2 dona" }, { n: "Kabachok", m: "2 dona" }, { n: "Pomidor", m: "4 dona" },
+                { n: "Bulg'or qalampiri", m: "2 dona" }, { n: "Sarimsoq", m: "4 tish" },
+                { n: "Piyoz", m: "1 dona" }, { n: "Reyhan", m: "bir dasta" },
+                { n: "Zaytun yog'i", m: "60ml" }, { n: "Tuz", m: "ta'mga qarab" }
+            ]
+        },
+        {
+            id: 12, name: "Dimlama", country: "O'zbekiston", flag: "🇺🇿", emoji: "🍲",
+            time: "80 daq", timeMin: 80, diff: "Oson", cal: 220, prot: 16, fat: 12, carb: 14,
+            featured: false, popular: true,
+            heritage: "Dimlama — o'zbek oshxonasining eng sog'lom taomlaridan biri. O'z suvida dimlanadi.",
+            ingredients: [
+                { n: "Mol go'shti", m: "500g" }, { n: "Kartoshka", m: "4 dona" }, { n: "Karam", m: "0.5 bosh" },
+                { n: "Piyoz", m: "3 dona" }, { n: "Pomidor", m: "3 dona" }, { n: "Sabzi", m: "2 dona" },
+                { n: "Bulg'or qalampiri", m: "2 dona" }, { n: "Tuz", m: "1 ch.q." }, { n: "Zira", m: "1 ch.q." }
+            ]
+        },
+        {
+            id: 13, name: "Carbonara", country: "Italiya", flag: "🇮🇹", emoji: "🍝",
+            time: "25 daq", timeMin: 25, diff: "O'rta", cal: 520, prot: 22, fat: 24, carb: 55,
+            featured: true, popular: true,
+            heritage: "Rim taomlari ichida eng mashhuri. Tuxum va pishloq asosidagi kremli sous.",
+            ingredients: [
+                { n: "Makaron", m: "400g" }, { n: "Tuxum", m: "3 dona" }, { n: "Pishloq", m: "100g" },
+                { n: "Sariyog'", m: "30g" }, { n: "Sarimsoq", m: "2 tish" },
+                { n: "Tuz", m: "ta'mga qarab" }, { n: "Qorabiber", m: "ta'mga qarab" }
+            ]
+        },
+        {
+            id: 14, name: "Sho'rva", country: "O'zbekiston", flag: "🇺🇿", emoji: "🍲",
+            time: "90 daq", timeMin: 90, diff: "Oson", cal: 180, prot: 14, fat: 10, carb: 12,
+            featured: false, popular: true,
+            heritage: "O'zbek milliy sho'rvasi — har bir uy dasturxonining asosi.",
+            ingredients: [
+                { n: "Qo'y go'shti", m: "500g" }, { n: "Kartoshka", m: "4 dona" }, { n: "Piyoz", m: "2 dona" },
+                { n: "Pomidor", m: "2 dona" }, { n: "Sabzi", m: "2 dona" }, { n: "Tuz", m: "1 ch.q." },
+                { n: "Zira", m: "1 ch.q." }, { n: "Maydanoz", m: "bir dasta" }
+            ]
+        },
+        {
+            id: 15, name: "Borscht", country: "Ukraina", flag: "🇺🇦", emoji: "🍲",
+            time: "70 daq", timeMin: 70, diff: "O'rta", cal: 120, prot: 7, fat: 4, carb: 16,
+            featured: false, popular: false,
+            heritage: "Ukraina milliy taomi. Lavlagi bilan rangli va mazali sho'rva.",
+            ingredients: [
+                { n: "Mol go'shti", m: "400g" }, { n: "Lavlagi", m: "2 dona" }, { n: "Karam", m: "0.3 bosh" },
+                { n: "Kartoshka", m: "3 dona" }, { n: "Sabzi", m: "1 dona" }, { n: "Piyoz", m: "1 dona" },
+                { n: "Pomidor", m: "2 dona" }, { n: "Tuz", m: "ta'mga qarab" }, { n: "Maydanoz", m: "bir dasta" }
+            ]
+        },
+        {
+            id: 16, name: "Mushroom Risotto", country: "Italiya", flag: "🇮🇹", emoji: "🍚",
+            time: "45 daq", timeMin: 45, diff: "O'rta", cal: 380, prot: 10, fat: 12, carb: 58,
+            featured: false, popular: false,
+            heritage: "Italiya shimolidan — kremli guruch taomi.",
+            ingredients: [
+                { n: "Guruch", m: "300g" }, { n: "Qo'ziqorin", m: "300g" }, { n: "Piyoz", m: "1 dona" },
+                { n: "Sarimsoq", m: "2 tish" }, { n: "Sariyog'", m: "50g" }, { n: "Pishloq", m: "60g" },
+                { n: "Tuz", m: "ta'mga qarab" }, { n: "Maydanoz", m: "bir dasta" }
+            ]
+        },
+    ];
+
+    /* ════ STATE ════ */
+    const LS_KEY = 'ob_v5';
+
+    function loadState() {
+        try { const r = localStorage.getItem(LS_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+    }
+
+    const DEFAULTS = {
+        pantry: [],
+        filter: 0,
+        countryFilter: null,
+        calLog: [],
+        // weekData[6] = today, [5]=yesterday, [4]=2days ago, etc.
+        weekData: [1200, 1850, 2100, 1650, 0, 0, 0],
+        // Per-day logs: key = "d0"(today), "d1"(yesterday), "d2"...
+        dayLogs: { d0: [], d1: [], d2: [], d3: [], d4: [], d5: [], d6: [] },
+        monthData: Array(30).fill(0),
+        yearData: Array(12).fill(0),
+        aiPeriod: 'kunlik',
+        viewedRecipes: 0,
+        viewedHistory: {},
+        profile: { name: '', age: 25, weight: 70, height: 170 },
+        statsPeriod: 'kun0',
+        currentTab: 'match'
+    };
+
+    const S = Object.assign({}, DEFAULTS, loadState() || {});
+    if (!Array.isArray(S.weekData) || S.weekData.length !== 7) S.weekData = [...DEFAULTS.weekData];
+    if (!Array.isArray(S.monthData) || S.monthData.length !== 30) S.monthData = Array(30).fill(0);
+    if (!Array.isArray(S.yearData) || S.yearData.length !== 12) S.yearData = Array(12).fill(0);
+    if (!S.viewedHistory) S.viewedHistory = {};
+    if (!S.profile) S.profile = { ...DEFAULTS.profile };
+    if (!S.dayLogs) S.dayLogs = { d0: [], d1: [], d2: [], d3: [], d4: [], d5: [], d6: [] };
+    // Migrate old calLog into d0 if dayLogs.d0 is empty
+    if (S.calLog && S.calLog.length && (!S.dayLogs.d0 || !S.dayLogs.d0.length)) {
+        S.dayLogs.d0 = [...S.calLog];
+    }
+
+    function saveState() {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { }
+    }
+
+    /* ════ INIT ════ */
+    function init() {
+        buildQuickChips();
+        buildCatSlider();
+        buildFeatured();
+        buildCarousel();       // NEW
+        bindIngredientSearch();
+        bindCalSearch();
+        bindHeaderSearch();    // FIX
+        renderPantry();
+        updateSidebarCal();
+        renderCalLog();
+        buildWeekChart();
+        loadProfileUI();
+        startCatSlider();
+
+        setTimeout(() => {
+            document.getElementById('splash').classList.add('out');
+            setTimeout(() => {
+                document.getElementById('splash').style.display = 'none';
+                document.getElementById('app').classList.remove('hidden');
+            }, 500);
+        }, 2600);
+    }
+    window.addEventListener('DOMContentLoaded', init);
+
+    /* ════ MOBILE MENU ════ */
+    function openMobMenu() { document.getElementById('mobMenu').classList.add('open'); document.getElementById('mobOverlay').classList.add('open'); }
+    function closeMobMenu() { document.getElementById('mobMenu').classList.remove('open'); document.getElementById('mobOverlay').classList.remove('open'); }
+
+    /* ════ THEME ════ */
+    function setTheme(t, el) {
+        const dark = t === 'dark';
+        const vars = dark ? {
+            '--bg': '#0f1117', '--bg2': '#161b27', '--card': '#1a2035',
+            '--border': '#2a3350', '--border2': '#3d4f70',
+            '--ink': '#f1f5f9', '--ink2': '#cbd5e1',
+            '--muted': '#7c8aaa', '--dim': '#4a5578',
+            '--blue': '#3b82f6', '--blue2': '#60a5fa',
+            '--blue-light': 'rgba(59,130,246,0.12)', '--accent': '#f1f5f9',
+            '--shadow': '0 2px 12px rgba(0,0,0,0.3)',
+            '--shadow2': '0 8px 32px rgba(0,0,0,0.4)',
+            '--shadow3': '0 20px 60px rgba(0,0,0,0.5)'
+        } : {
+            '--bg': '#f8f9fc', '--bg2': '#ffffff', '--card': '#ffffff',
+            '--border': '#e8eaf0', '--border2': '#c8ccd8',
+            '--ink': '#0a0c14', '--ink2': '#1e2235',
+            '--muted': '#6b7290', '--dim': '#b0b5cc',
+            '--blue': '#2563eb', '--blue2': '#3b82f6',
+            '--blue-light': '#eff6ff', '--accent': '#0f172a',
+            '--shadow': '0 2px 12px rgba(10,12,20,0.08)',
+            '--shadow2': '0 8px 32px rgba(10,12,20,0.12)',
+            '--shadow3': '0 20px 60px rgba(10,12,20,0.15)'
+        };
+        Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+        document.body.style.background = dark ? '#0f1117' : '#f8f9fc';
+        document.getElementById('thLight').classList.toggle('on', !dark);
+        document.getElementById('thDark').classList.toggle('on', dark);
+    }
+
+    /* ════ HEADER SEARCH — FIX ════ */
+    function bindHeaderSearch() {
+        // Already bound via oninput="globalSearch()" in HTML
+    }
+
+    function globalSearch(val) {
+        const q = val.trim().toLowerCase();
+        if (!q) {
+            // Hide search results, show normal home
+            document.getElementById('searchResultsSection').style.display = 'none';
+            document.getElementById('featuredSection').style.display = 'block';
+            document.getElementById('recipeCarouselSection').style.display = 'block';
+            return;
+        }
+
+        // Hide featured/carousel, show search results
+        document.getElementById('featuredSection').style.display = 'none';
+        document.getElementById('recipeCarouselSection').style.display = 'none';
+        document.getElementById('tabsRow').style.display = 'none';
+        document.getElementById('resultsBar').style.display = 'none';
+        document.getElementById('recipeGrid').style.display = 'none';
+        document.getElementById('hero').style.display = 'none';
+        document.getElementById('searchResultsSection').style.display = 'block';
+
+        // Search in recipe names, countries, ingredients
+        const results = RECIPES.filter(r => {
+            if (r.name.toLowerCase().includes(q)) return true;
+            if (r.country.toLowerCase().includes(q)) return true;
+            if (r.heritage.toLowerCase().includes(q)) return true;
+            if (r.ingredients.some(i => i.n.toLowerCase().includes(q))) return true;
+            return false;
+        }).map(r => ({ ...r, ...getMatch(r) }));
+
+        const title = document.getElementById('searchResultsTitle');
+        title.textContent = `🔍 "${val}" bo'yicha ${results.length} ta natija`;
+
+        const grid = document.getElementById('searchResultsGrid');
+        if (!results.length) {
+            grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 20px">
+            <div style="font-size:48px;margin-bottom:12px">🤔</div>
+            <p style="color:var(--muted)">"${val}" bo'yicha hech narsa topilmadi</p>
+        </div>`;
+            return;
+        }
+        grid.innerHTML = results.map(buildRecCard).join('');
+        setTimeout(() => {
+            document.querySelectorAll('#searchResultsGrid .rec-fill[data-w]').forEach(el => {
+                el.style.width = el.dataset.w + '%';
+            });
+        }, 80);
+    }
+
+    /* ════ RECIPE CAROUSEL — NEW ════ */
+    let carouselIdx = 0, carouselTimer = null;
+
+    function buildCarousel() {
+        const track = document.getElementById('carouselTrack');
+        const dots = document.getElementById('carouselDots');
+
+        // Pick 8 varied recipes for carousel
+        const picks = RECIPES.filter(r => r.featured || r.popular).slice(0, 8);
+
+        track.innerHTML = picks.map(r => `
+        <div class="carousel-slide" onclick="openRecipe(${r.id})">
+            <div class="carousel-emoji">${r.emoji}</div>
+            <div class="carousel-info">
+                <div class="carousel-country">${r.flag} ${r.country}</div>
+                <div class="carousel-name">${r.name}</div>
+                <div class="carousel-desc">${r.heritage}</div>
+                <div class="carousel-meta">
+                    <span class="carousel-badge kcal">🔥 ${r.cal} kcal</span>
+                    <span class="carousel-badge time">⏱ ${r.time}</span>
+                    <span class="carousel-badge">${r.diff}</span>
+                </div>
+                <div class="carousel-cta">Retseptni ko'rish →</div>
+            </div>
+        </div>
+    `).join('');
+
+        dots.innerHTML = picks.map((_, i) =>
+            `<div class="carousel-dot ${i === 0 ? 'on' : ''}" onclick="goCarousel(${i})"></div>`
+        ).join('');
+
+        // Auto-rotate every 5 seconds
+        carouselTimer = setInterval(() => {
+            carouselIdx = (carouselIdx + 1) % picks.length;
+            goCarousel(carouselIdx);
+        }, 5000);
+    }
+
+    function goCarousel(idx) {
+        carouselIdx = idx;
+        const track = document.getElementById('carouselTrack');
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        document.querySelectorAll('.carousel-dot').forEach((d, i) =>
+            d.classList.toggle('on', i === idx)
+        );
+    }
+
+    /* ════ CATEGORY SLIDER — FIX flags ════ */
+    let catIdx = 0, catTimer = null;
+
+    function buildCatSlider() {
+        const track = document.getElementById('catTrack');
+        const dots = document.getElementById('catDots');
+        const VIS = 4;
+
+        // FIX: Use <img> twemoji-style OR just ensure emoji renders
+        // We render each flag as a span with explicit emoji font
+        track.innerHTML = COUNTRIES.map((c, i) =>
+            `<div class="cat-slide" id="cs_${i}" onclick="selectCountry('${esc(c.name)}',${i})">
+            <div class="cat-slide-flag">${c.flag}</div>
+            <div class="cat-slide-name">${c.name}</div>
+        </div>`
+        ).join('');
+
+        const pages = Math.ceil(COUNTRIES.length / VIS);
+        dots.innerHTML = Array.from({ length: pages }, (_, i) =>
+            `<div class="cat-dot ${i === 0 ? 'on' : ''}" id="cd_${i}" onclick="goToPage(${i})"></div>`
+        ).join('');
+    }
+
+    function goToPage(p) {
+        catIdx = p;
+        const track = document.getElementById('catTrack');
+        const item = track.children[0];
+        const itemW = item ? (item.offsetWidth + 8) : 68; // gap=8
+        track.style.transform = `translateX(-${p * 4 * itemW}px)`;
+        document.querySelectorAll('.cat-dot').forEach((d, i) => d.classList.toggle('on', i === p));
+    }
+
+    function startCatSlider() {
+        const pages = Math.ceil(COUNTRIES.length / 4);
+        catTimer = setInterval(() => { catIdx = (catIdx + 1) % pages; goToPage(catIdx); }, 5000);
+    }
+
+    function selectCountry(name) {
+        S.countryFilter = S.countryFilter === name ? null : name;
+        document.querySelectorAll('.cat-slide').forEach((el, i) =>
+            el.classList.toggle('on', S.countryFilter && COUNTRIES[i].name === name)
+        );
+        showResultsView();
+        renderRecipes();
+        saveState();
+    }
+
+    /* ════ FEATURED + 2 NEW ROWS ════ */
+    function buildFeatured() {
+        document.getElementById('featuredScroll').innerHTML = RECIPES.filter(r => r.featured).map(buildFeatCard).join('');
+        document.getElementById('popularScroll').innerHTML = RECIPES.filter(r => r.popular).map(buildFeatCard).join('');
+
+        // NEW ROW 1: O'zbek taomlar
+        const uzbek = RECIPES.filter(r => r.country === "O'zbekiston");
+        document.getElementById('uzbekScroll').innerHTML = uzbek.map(buildFeatCard).join('');
+
+        // NEW ROW 2: Dunyo taomlari (non-uzbek)
+        const world = RECIPES.filter(r => r.country !== "O'zbekiston");
+        document.getElementById('worldScroll').innerHTML = world.map(buildFeatCard).join('');
+    }
+
+    function buildFeatCard(r) {
+        return `<div class="feat-card" onclick="openRecipe(${r.id})">
+        <div class="feat-thumb">${r.emoji}
+            <span class="feat-flag">${r.flag}</span>
+            <span class="feat-kcal">🔥${r.cal}</span>
+        </div>
+        <div class="feat-body">
+            <div class="feat-name">${r.name}</div>
+            <div class="feat-country">${r.country}</div>
+        </div>
+    </div>`;
+    }
+
+    /* ════ TABS ════ */
+    function switchTab(tab, el) {
+        S.currentTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+        el.classList.add('on');
+        if (tab === 'featured') {
+            document.getElementById('featuredSection').style.display = 'block';
+            document.getElementById('recipeCarouselSection').style.display = 'block';
+            document.getElementById('recipeGrid').style.display = 'none';
+            document.getElementById('resultsBar').style.display = 'none';
+        } else {
+            document.getElementById('featuredSection').style.display = 'none';
+            document.getElementById('recipeCarouselSection').style.display = 'none';
+            document.getElementById('recipeGrid').style.display = 'grid';
+            renderRecipes();
+        }
+    }
+
+    /* ════ PANTRY ════ */
+    function addToPantry(name) {
+        const n = name.trim();
+        if (!n || S.pantry.includes(n)) return;
+        S.pantry.push(n);
+        renderPantry(); showResultsView(); renderRecipes(); updateQC(n, true); updateSidebarCal(); saveState();
+    }
+    function removeFromPantry(n) {
+        S.pantry = S.pantry.filter(x => x !== n);
+        renderPantry(); renderRecipes(); updateQC(n, false); updateSidebarCal(); saveState();
+        if (!S.pantry.length && !S.countryFilter) showHome();
+    }
+    function clearPantry() {
+        S.pantry = [];
+        renderPantry(); renderRecipes();
+        document.querySelectorAll('.q-chip').forEach(el => el.classList.remove('on'));
+        updateSidebarCal(); showHome(); saveState();
+    }
+    function renderPantry() {
+        const c = document.getElementById('pantryChips');
+        if (!S.pantry.length) { c.innerHTML = '<div class="pantry-hint">Mahsulot qo\'shing 👇</div>'; return; }
+        c.innerHTML = S.pantry.map(p => {
+            const it = INGREDIENTS_DB.find(i => i.n === p) || { e: '🌱' };
+            return `<div class="p-chip">${it.e} ${p}<button class="chip-rm" onclick="removeFromPantry('${esc(p)}')">×</button></div>`;
+        }).join('');
+    }
+    function updateQC(n, on) { const el = document.getElementById('qc_' + sid(n)); if (el) el.classList.toggle('on', on); }
+    function updateSidebarCal() {
+        const total = (S.dayLogs.d0 || []).reduce((s, x) => s + (x.kcal || 0), 0);
+        document.getElementById('sidebarCalTotal').textContent = total ? total + ' kcal' : '0 kcal';
+    }
+    function buildQuickChips() {
+        document.getElementById('quickChips').innerHTML = QUICK_ADD.map(n => {
+            const it = INGREDIENTS_DB.find(i => i.n === n) || { e: '🌱' };
+            return `<button class="q-chip ${S.pantry.includes(n) ? 'on' : ''}" id="qc_${sid(n)}" onclick="toggleQ('${esc(n)}')">${it.e} ${n}</button>`;
+        }).join('');
+    }
+    function toggleQ(n) { S.pantry.includes(n) ? removeFromPantry(n) : addToPantry(n); }
+
+    /* ════ VIEWS ════ */
+    function showHome() {
+        document.getElementById('featuredSection').style.display = 'block';
+        document.getElementById('recipeCarouselSection').style.display = 'block';
+        document.getElementById('hero').style.display = '';
+        document.getElementById('resultsBar').style.display = 'none';
+        document.getElementById('recipeGrid').style.display = 'none';
+        document.getElementById('tabsRow').style.display = 'none';
+        document.getElementById('searchResultsSection').style.display = 'none';
+        // Clear header search
+        const hs = document.getElementById('hdrSearch');
+        if (hs) hs.value = '';
+    }
+    function showResultsView() {
+        document.getElementById('featuredSection').style.display = 'none';
+        document.getElementById('recipeCarouselSection').style.display = 'none';
+        document.getElementById('hero').style.display = 'none';
+        document.getElementById('tabsRow').style.display = 'flex';
+        document.getElementById('recipeGrid').style.display = 'grid';
+        document.getElementById('searchResultsSection').style.display = 'none';
+    }
+
+    /* ════ INGREDIENT SEARCH ════ */
+    function bindIngredientSearch() {
+        const inp = document.getElementById('searchInput');
+        const ac = document.getElementById('acDrop');
+        inp.addEventListener('input', () => {
+            const v = inp.value.trim();
+            if (!v) { ac.classList.remove('open'); return; }
+            const hits = INGREDIENTS_DB.filter(i => i.n.toLowerCase().includes(v.toLowerCase())).slice(0, 7);
+            if (!hits.length) { ac.classList.remove('open'); return; }
+            ac.innerHTML = hits.map(h =>
+                `<div class="ac-item" onclick="pickIng('${esc(h.n)}')">
+                <span class="ac-em">${h.e}</span><span class="ac-name">${h.n}</span>
+                <span class="ac-kcal">${h.kcal} kcal</span><span class="ac-cat">${h.c}</span>
+            </div>`
+            ).join('');
+            ac.classList.add('open');
+        });
+        inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { const v = inp.value.trim(); if (v) { addToPantry(v); clearIngSearch(); } }
+            if (e.key === 'Escape') ac.classList.remove('open');
+        });
+        document.addEventListener('click', e => {
+            if (!document.getElementById('searchWrap').contains(e.target)) ac.classList.remove('open');
+        });
+    }
+    function pickIng(n) { addToPantry(n); clearIngSearch(); }
+    function clearIngSearch() { document.getElementById('searchInput').value = ''; document.getElementById('acDrop').classList.remove('open'); }
+
+    /* ════ RECIPE MATCHING ════ */
+    function normIng(s) { return s.toLowerCase().replace(/[''']/g, "'").replace(/\s+/g, ' ').trim(); }
+    function pantryHas(n) {
+        const nn = normIng(n);
+        return S.pantry.some(p => {
+            const pn = normIng(p);
+            return pn === nn || (pn.length >= 3 && nn.includes(pn)) || (nn.length >= 3 && pn.includes(nn));
+        });
+    }
+    function getMatch(r) {
+        let have = 0, miss = [];
+        r.ingredients.forEach(i => { if (pantryHas(i.n)) have++; else miss.push(i.n); });
+        return { pct: Math.round(have / r.ingredients.length * 100), have, total: r.ingredients.length, missing: miss };
+    }
+    function setFilter(n) {
+        S.filter = n;
+        document.querySelectorAll('.f-btn').forEach(el => el.classList.remove('on'));
+        document.querySelectorAll(`.f-btn[data-f="${n}"]`).forEach(el => el.classList.add('on'));
+        renderRecipes(); saveState();
+    }
+    function getFiltered() {
+        let list = RECIPES.map(r => ({ ...r, ...getMatch(r) }));
+        if (S.countryFilter) list = list.filter(r => r.country.includes(S.countryFilter));
+        if (S.pantry.length) {
+            list = list.filter(r => {
+                if (S.filter === 0) return r.pct >= 85;
+                if (S.filter === 1) return r.pct >= 50 && r.missing.length <= 2;
+                return r.pct >= 20;
+            });
+        }
+        const sort = document.getElementById('sortSelect')?.value || 'match';
+        if (sort === 'match') list.sort((a, b) => b.pct - a.pct);
+        else if (sort === 'cal') list.sort((a, b) => a.cal - b.cal);
+        else list.sort((a, b) => a.timeMin - b.timeMin);
+        return list;
+    }
+    function renderRecipes() {
+        const grid = document.getElementById('recipeGrid');
+        const rb = document.getElementById('resultsBar');
+        let list;
+        if (S.currentTab === 'all') {
+            list = RECIPES.map(r => ({ ...r, ...getMatch(r) }));
+            rb.style.display = 'flex';
+            document.getElementById('resultsCount').textContent = `${list.length} ta taom`;
+            document.getElementById('resultsSub').textContent = 'Barcha retseptlar';
+        } else if (S.currentTab === 'featured') { return; }
+        else {
+            list = getFiltered();
+            rb.style.display = (S.pantry.length || S.countryFilter) ? 'flex' : 'none';
+            document.getElementById('resultsCount').textContent = `${list.length} ta taom topildi`;
+            document.getElementById('resultsSub').textContent = S.pantry.length ? `${S.pantry.length} ta mahsulot asosida` : '';
+        }
+        if (!list.length) {
+            grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 20px">
+            <div style="font-size:56px;margin-bottom:12px">🤔</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px">Moslik topilmadi</h2>
+            <p style="color:var(--muted)">"1–2 ta kam" yoki "Barcha moslar" filtri bilan urinib ko'ring</p>
+        </div>`; return;
+        }
+        grid.innerHTML = list.map(buildRecCard).join('');
+        setTimeout(() => {
+            document.querySelectorAll('#recipeGrid .rec-fill[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+        }, 80);
+    }
+    function buildRecCard(r) {
+        const cls = r.pct >= 78 ? 'h' : r.pct >= 50 ? 'm' : 'l';
+        const cm = { h: 'var(--green)', m: 'var(--amber)', l: 'var(--red)' };
+        const showPct = S.pantry.length && S.currentTab !== 'all';
+        const miss = r.missing && r.missing.length
+            ? `Yetishmaydi: ${r.missing.slice(0, 2).join(', ')}${r.missing.length > 2 ? ' +' + (r.missing.length - 2) : ''}`
+            : null;
+        return `<div class="rec-card" onclick="openRecipe(${r.id})">
+        <div class="rec-thumb">${r.emoji}
+            <span class="rec-flag">${r.flag}</span>
+            <span class="rec-kcal-badge">🔥 ${r.cal} kcal</span>
+            ${showPct ? `<span class="rec-match-badge mb-${cls}">${r.pct}%</span>` : ''}
+        </div>
+        <div class="rec-body">
+            <div class="rec-name">${r.name}</div>
+            <div class="rec-country">🌍 ${r.country}</div>
+            ${showPct ? `<div class="rec-pct-row">
+                <div class="rec-track"><div class="rec-fill fill-${cls}" style="width:0" data-w="${r.pct}"></div></div>
+                <span class="rec-pct-lbl" style="color:${cm[cls]}">${r.pct}%</span>
+            </div>`: ''}
+            ${miss ? `<div class="rec-miss">${miss}</div>` : (showPct && r.pct > 0 ? `<div class="rec-ok">✓ Hamma ingrediyent bor!</div>` : '')}
+            <div class="rec-tags">
+                <span class="rec-tag">⏱ ${r.time}</span>
+                <span class="rec-tag">${r.diff}</span>
+                <span class="rec-tag">💪 ${r.prot}g</span>
+            </div>
+        </div>
+    </div>`;
+    }
+
+    /* ════ RECIPE MODAL ════ */
+    async function openRecipe(id) {
+        const r = RECIPES.find(x => x.id === id); if (!r) return;
+        S.viewedRecipes++;
+        if (!S.viewedHistory[id]) S.viewedHistory[id] = 0;
+        S.viewedHistory[id]++;
+        saveState();
+        const { pct, missing } = getMatch(r);
+        document.getElementById('rmEmoji').textContent = r.emoji;
+        document.getElementById('rmFlagRow').textContent = `${r.flag} ${r.country}`;
+        document.getElementById('rmName').textContent = r.name;
+        document.getElementById('rmMeta').innerHTML = `⏱ ${r.time} &nbsp;·&nbsp; 📊 ${r.diff} &nbsp;·&nbsp; ${r.ingredients.length} ta ingrediyent`;
+        document.getElementById('rmMatch').textContent = S.pantry.length ? pct + '%' : '—';
+        document.getElementById('rmCal').textContent = r.cal + ' kcal';
+        document.getElementById('rmTime').textContent = r.time;
+        const bar = document.getElementById('rmBarFill');
+        bar.style.width = '0';
+        setTimeout(() => { bar.style.width = (S.pantry.length ? pct : 100) + '%'; }, 120);
+        document.getElementById('rmHeritage').textContent = r.heritage;
+        document.getElementById('rmIngList').innerHTML = r.ingredients.map(ing => {
+            const have = pantryHas(ing.n);
+            const db = INGREDIENTS_DB.find(i => i.n === ing.n);
+            return `<div class="rm-ing-item">
+            <div class="rm-ing-dot ${have ? 'dot-have' : 'dot-miss'}"></div>
+            <div style="flex:1">
+                <div class="rm-ing-name ${have ? '' : 'miss'}">${ing.n}</div>
+                <div class="rm-ing-measure">${ing.m}</div>
+            </div>
+            ${db ? `<div class="rm-ing-cal">${db.kcal}kcal</div>` : ''}
+        </div>`;
+        }).join('');
+        document.getElementById('rmNutrition').innerHTML = `
+        <div class="nut-item"><span class="nut-val">${r.cal}</span><span class="nut-lbl">🔥 Kaloriya</span></div>
+        <div class="nut-item"><span class="nut-val">${r.prot}g</span><span class="nut-lbl">💪 Oqsil</span></div>
+        <div class="nut-item"><span class="nut-val">${r.fat}g</span><span class="nut-lbl">🧈 Yog'</span></div>
+        <div class="nut-item"><span class="nut-val">${r.carb}g</span><span class="nut-lbl">🌾 Uglevod</span></div>`;
+        document.getElementById('rmSteps').innerHTML = '<div class="step-loading"><div class="spinner"></div> AI pishirish bosqichlarini yaratmoqda…</div>';
+        openModal('recipeModal');
+        try {
+            const pt = S.pantry.length ? S.pantry.join(', ') : "ko'rsatilmagan";
+            const mt = missing.length ? missing.join(', ') : "yo'q";
+            const prompt = `Sen professional oshpaz. "${r.name}" (${r.country}) taomini 6 ta bosqichda pishirish yo'riqnomasi yoz. Aniq o'lchovlar va vaqt ko'rsat. Mavjud: ${pt}. Yetishmayotgan: ${mt}. O'zbek tilida. FAQAT JSON massiv: ["1","2","3","4","5","6"]`;
+            const res = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1500, messages: [{ role: 'user', content: prompt }] })
+            });
+            const data = await res.json();
+            const text = (data.content || []).map(i => i.text || '').join('');
+            const steps = JSON.parse(text.replace(/```json|```/g, '').trim());
+            document.getElementById('rmSteps').innerHTML = steps.map((s, i) =>
+                `<div class="step-item" style="animation-delay:${i * 0.07}s">
+                <div class="step-num">${i + 1}</div>
+                <div class="step-text">${s}</div>
+            </div>`
+            ).join('');
+        } catch (e) {
+            document.getElementById('rmSteps').innerHTML = `<p style="color:var(--muted);font-size:14px;line-height:1.75">AI bosqichlarni yuklashda xato. Qaytadan urinib ko'ring.</p>`;
+        }
+    }
+
+    /* ════ CAMERA ════ */
+    let camStream = null;
+    async function openCameraModal() {
+        document.getElementById('scanResult').style.display = 'none';
+        document.getElementById('captureBtn').textContent = '📸 Skanerlash';
+        document.getElementById('captureBtn').disabled = false;
+        openModal('cameraModal');
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+            camStream = stream; const vid = document.getElementById('camVideo'); vid.srcObject = stream; vid.play();
+        } catch (e) { showToast('❌ Kameraga ruxsat berilmagan'); closeModal('cameraModal', null, true); }
+    }
+    function closeCameraModal(event, force) {
+        if (!force && event && event.target !== document.getElementById('cameraModal')) return;
+        stopCam(); closeModal('cameraModal', null, true);
+    }
+    function stopCam() {
+        if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+        const v = document.getElementById('camVideo'); if (v) v.srcObject = null;
+    }
+    async function captureAndAnalyze() {
+        const btn = document.getElementById('captureBtn'), vid = document.getElementById('camVideo'), canvas = document.getElementById('camCanvas');
+        const resBox = document.getElementById('scanResult'), resTitle = document.getElementById('scanResultTitle'), ingList = document.getElementById('scanIngList');
+        btn.textContent = '⏳ Tahlil qilinmoqda…'; btn.disabled = true;
+        resBox.style.display = 'block'; resBox.className = 'scan-result-box';
+        resTitle.textContent = 'AI rasm tahlil qilmoqda…'; ingList.innerHTML = '';
+        canvas.width = vid.videoWidth || 640; canvas.height = vid.videoHeight || 480;
+        canvas.getContext('2d').drawImage(vid, 0, 0);
+        const imgData = canvas.toDataURL('image/jpeg', 0.75).split(',')[1];
+        try {
+            const res = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: 'claude-sonnet-4-20250514', max_tokens: 700, messages: [{
+                        role: 'user', content: [
+                            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imgData } },
+                            { type: 'text', text: `Bu rasmda oziq-ovqat mahsulotlari bormi? FAQAT JSON:\n{"detected":true,"items":[{"name_uz":"o'zbekcha nomi","emoji":"emoji","note":"izoh"}]}\nYo'q bo'lsa: {"detected":false,"items":[]}` }
+                        ]
+                    }]
+                })
+            });
+            const data = await res.json();
+            const text = (data.content || []).map(i => i.text || '').join('');
+            const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
+            if (!parsed.detected || !parsed.items.length) {
+                resBox.className = 'scan-result-box err';
+                resTitle.textContent = "⚠️ Mahsulot aniqlanmadi.";
+                btn.textContent = '📸 Skanerlash'; btn.disabled = false; return;
+            }
+            resBox.className = 'scan-result-box ok';
+            resTitle.textContent = `✅ ${parsed.items.length} ta mahsulot aniqlandi:`;
+            const added = [];
+            ingList.innerHTML = parsed.items.map(item => {
+                const low = (item.name_uz || '').toLowerCase();
+                let found = INGREDIENTS_DB.find(i => i.n.toLowerCase() === low);
+                if (!found) found = INGREDIENTS_DB.find(i => i.n.toLowerCase().includes(low) || low.includes(i.n.toLowerCase()));
+                const dbItem = found || { e: item.emoji || '🌱', n: item.name_uz || '', kcal: '—', c: '' };
+                const alreadyIn = S.pantry.includes(dbItem.n);
+                if (!alreadyIn && dbItem.n) { addToPantry(dbItem.n); added.push(dbItem.n); }
+                return `<div class="scan-ing-row">
+                <span class="scan-ing-em">${dbItem.e}</span>
+                <div class="scan-ing-info">
+                    <div class="scan-ing-name">${dbItem.n}</div>
+                    ${dbItem.kcal !== '—' ? `<span class="scan-ing-kcal">${dbItem.kcal} kcal/100g</span>` : ''}
+                    ${item.note ? `<div style="font-size:11px;color:var(--muted)">${item.note}</div>` : ''}
+                </div>
+                <span class="scan-ing-check">${alreadyIn ? '✓' : '+'}</span>
+            </div>`;
+            }).join('');
+            if (added.length) showToast(`✅ ${added.length} ta mahsulot qo'shildi`);
+            setTimeout(() => closeCameraModal(null, true), 3500);
+        } catch (e) {
+            resBox.className = 'scan-result-box err';
+            resTitle.textContent = "❌ Tahlilda xatolik.";
+            btn.textContent = '📸 Skanerlash'; btn.disabled = false;
+        }
+    }
+
+    /* ════ CALORIE — with per-day storage ════ */
+    let calSel = null;
+    function openCalorieModal() { buildWeekChart(); renderCalLog(); openModal('calorieModal'); }
+    function bindCalSearch() {
+        const inp = document.getElementById('calSearchInput'), ac = document.getElementById('calAc');
+        inp.addEventListener('input', () => {
+            const v = inp.value.trim(); calSel = null;
+            if (!v) { ac.classList.remove('open'); return; }
+            const hits = INGREDIENTS_DB.filter(i => i.n.toLowerCase().includes(v.toLowerCase())).slice(0, 8);
+            if (!hits.length) { ac.classList.remove('open'); return; }
+            ac.innerHTML = hits.map(h => `<div class="ac-item" onclick="pickCal('${esc(h.n)}')">
+            <span class="ac-em">${h.e}</span><span class="ac-name">${h.n}</span><span class="ac-kcal">${h.kcal} kcal</span>
+        </div>`).join('');
+            ac.classList.add('open');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') addCalItem(); if (e.key === 'Escape') ac.classList.remove('open'); });
+    }
+    function pickCal(n) { calSel = n; document.getElementById('calSearchInput').value = n; document.getElementById('calAc').classList.remove('open'); }
+    function addCalItem() {
+        const name = calSel || document.getElementById('calSearchInput').value.trim();
+        const amount = parseFloat(document.getElementById('calAmount').value) || 100;
+        if (!name) return;
+        const it = INGREDIENTS_DB.find(i => i.n.toLowerCase() === name.toLowerCase()) || { n: name, e: '🍽️', kcal: 100, prot: 5, fat: 3, carb: 15 };
+        const m = amount / 100;
+        const entry = {
+            id: Date.now(), name: it.n, emoji: it.e, amount,
+            kcal: Math.round(it.kcal * m), prot: Math.round(it.prot * m * 10) / 10, fat: Math.round(it.fat * m * 10) / 10, carb: Math.round(it.carb * m * 10) / 10
+        };
+        if (!S.dayLogs.d0) S.dayLogs.d0 = [];
+        S.dayLogs.d0.push(entry);
+        S.calLog = S.dayLogs.d0; // keep calLog in sync
+        S.weekData[6] = getTodayTotal();
+        renderCalLog(); buildWeekChart(); saveState();
+        document.getElementById('calSearchInput').value = ''; document.getElementById('calAc').classList.remove('open'); calSel = null;
+    }
+    function removeCalItem(id) {
+        S.dayLogs.d0 = (S.dayLogs.d0 || []).filter(x => x.id !== id);
+        S.calLog = S.dayLogs.d0;
+        S.weekData[6] = getTodayTotal(); renderCalLog(); buildWeekChart(); saveState();
+    }
+    function clearCalLog() {
+        S.dayLogs.d0 = []; S.calLog = []; S.weekData[6] = 0; renderCalLog(); buildWeekChart(); saveState();
+    }
+    function getTodayTotal() { return (S.dayLogs.d0 || []).reduce((s, x) => s + (x.kcal || 0), 0); }
+    function getDayTotal(dayKey) { return (S.dayLogs[dayKey] || []).reduce((s, x) => s + (x.kcal || 0), 0); }
+
+    function renderCalLog() {
+        const log = S.dayLogs.d0 || [];
+        const total = getTodayTotal();
+        const tp = log.reduce((s, x) => s + (x.prot || 0), 0);
+        const tf = log.reduce((s, x) => s + (x.fat || 0), 0);
+        const tc = log.reduce((s, x) => s + (x.carb || 0), 0);
+        document.getElementById('calLog').innerHTML = !log.length
+            ? '<div class="cal-empty">Hech narsa qo\'shilmagan.</div>'
+            : log.map(it => `<div class="cal-li">
+            <span class="cal-li-em">${it.emoji}</span>
+            <span class="cal-li-name">${it.name}</span>
+            <span class="cal-li-amount">${it.amount}g</span>
+            <span class="cal-li-kcal">${it.kcal} kcal</span>
+            <button class="cal-li-rm" onclick="removeCalItem(${it.id})">×</button>
+        </div>`).join('');
+        document.getElementById('calTotal').textContent = total + ' kcal';
+        const pct = Math.min(Math.round(total / 2000 * 100), 100);
+        document.getElementById('calPct').textContent = pct + '%';
+        document.getElementById('calFill').style.width = pct + '%';
+        document.getElementById('calFill').style.background =
+            pct > 90 ? 'linear-gradient(90deg,var(--red),#f97316)' :
+                pct > 70 ? 'linear-gradient(90deg,var(--amber),var(--blue2))' :
+                    'linear-gradient(90deg,var(--blue),#60a5fa)';
+        document.getElementById('calMacros').innerHTML = `
+        <div class="macro-item"><span class="macro-val">${Math.round(tp)}g</span><span class="macro-lbl">💪 Oqsil</span></div>
+        <div class="macro-item"><span class="macro-val">${Math.round(tf)}g</span><span class="macro-lbl">🧈 Yog'</span></div>
+        <div class="macro-item"><span class="macro-val">${Math.round(tc)}g</span><span class="macro-lbl">🌾 Uglevod</span></div>`;
+        const pmEl = document.getElementById('pmStatCal'); if (pmEl) pmEl.textContent = total;
+        updateSidebarCal();
+    }
+    function buildWeekChart() {
+        const days = ['Yak', 'Du', 'Se', 'Ch', 'Pa', 'Sh', 'Bgun'];
+        const max = Math.max(...S.weekData, 2000);
+        document.getElementById('weekChart').innerHTML = S.weekData.map((v, i) => {
+            const h = Math.max(Math.round((v / max) * 56), 3);
+            return `<div class="wc-wrap" onclick="openStatsModal()">
+            <div class="wc-val">${v || ''}</div>
+            <div class="wc-fill ${i === 6 ? 'today' : ''}" style="height:${h}px"></div>
+            <div class="wc-lbl">${days[i]}</div>
+        </div>`;
+        }).join('');
+    }
+
+    /* ════ STATISTICS — FIX: per-day food log ════ */
+    function openStatsModal() { renderStats(); openModal('statsModal'); }
+
+    function setStatsPeriod(p, el) {
+        S.statsPeriod = p;
+        document.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('on'));
+        el.classList.add('on');
+        renderStats();
+    }
+
+    function renderStats() {
+        const p = S.statsPeriod;
+        let data, labels, activeIdx;
+
+        // Day-specific log rendering
+        const dayLogWrap = document.getElementById('statsDayLog');
+
+        if (p === 'kun0' || p === 'kun1' || p === 'kun2') {
+            const dayKey = p.replace('kun', 'd'); // kun0->d0, kun1->d1, kun2->d2
+            const dayNames = ['Bugun', 'Kecha', '2 kun oldin'];
+            const dayIdx = parseInt(p.replace('kun', ''));
+            const log = S.dayLogs[dayKey] || [];
+            const total = getDayTotal(dayKey);
+
+            dayLogWrap.innerHTML = `<div class="day-log-section">
+            <div class="day-log-title">
+                <span>${dayNames[dayIdx]} ovqatlar</span>
+                <span class="day-log-total">${total} kcal</span>
+            </div>
+            <div class="day-log-list">
+                ${!log.length
+                    ? '<div class="day-log-empty">Bu kunda hech narsa kiritilmagan</div>'
+                    : log.map(it => `<div class="day-log-item">
+                        <span class="day-log-em">${it.emoji}</span>
+                        <span class="day-log-name">${it.name} <span style="color:var(--dim);font-weight:400">${it.amount}g</span></span>
+                        <span class="day-log-kcal">${it.kcal} kcal</span>
+                    </div>`).join('')
+                }
+            </div>
+        </div>`;
+
+            data = [...S.weekData]; labels = ['Yak', 'Du', 'Se', 'Ch', 'Pa', 'Sh', 'Bgun'];
+            activeIdx = 6 - dayIdx;
+        } else if (p === 'haftalik') {
+            dayLogWrap.innerHTML = '';
+            data = S.weekData; labels = ['Yak', 'Du', 'Se', 'Ch', 'Pa', 'Sh', 'Ya']; activeIdx = 6;
+        } else if (p === 'oylik') {
+            dayLogWrap.innerHTML = '';
+            data = S.monthData; labels = Array.from({ length: 30 }, (_, i) => String(i + 1)); activeIdx = new Date().getDate() - 1;
+        } else {
+            dayLogWrap.innerHTML = '';
+            data = S.yearData; labels = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek']; activeIdx = new Date().getMonth();
+        }
+
+        const todayCal = getTodayTotal();
+        const nonZero = data.filter(x => x > 0);
+        const avg = nonZero.length ? Math.round(nonZero.reduce((a, b) => a + b, 0) / nonZero.length) : 0;
+
+        document.getElementById('statsCardsRow').innerHTML = `
+        <div class="stat-card"><span class="stat-card-val">${todayCal}</span><div class="stat-card-lbl">🔥 Bugungi kcal</div></div>
+        <div class="stat-card"><span class="stat-card-val">${avg}</span><div class="stat-card-lbl">📊 O'rtacha kcal</div></div>
+        <div class="stat-card"><span class="stat-card-val">${S.viewedRecipes}</span><div class="stat-card-lbl">👁 Ko'rilgan</div></div>`;
+
+        const max = Math.max(...data, 500);
+        document.getElementById('statsBarChart').innerHTML = data.map((v, i) => {
+            const h = Math.max(Math.round((v / max) * 90), 3);
+            const act = i === activeIdx;
+            const showL = data.length <= 12 ? true : i % 5 === 0 || i === data.length - 1;
+            return `<div class="bc-wrap"><div class="bc-val">${v > 0 ? v : ''}</div>
+            <div class="bc-fill ${act ? 'on' : ''}" style="height:${h}px"></div>
+            <div class="bc-lbl">${showL ? labels[i] : ''}</div>
+        </div>`;
+        }).join('');
+
+        const top = Object.entries(S.viewedHistory)
+            .map(([id, c]) => { const r = RECIPES.find(x => x.id == id); return r ? { ...r, count: c } : null; })
+            .filter(Boolean).sort((a, b) => b.count - a.count).slice(0, 5);
+
+        document.getElementById('statsTopRecipes').innerHTML = top.length
+            ? top.map((r, i) => `<tr>
+            <td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+            <td>${r.emoji} ${r.name} ${i === 0 ? '<span class="top-badge">TOP</span>' : ''}</td>
+            <td>${r.count} marta</td><td>${r.cal} kcal</td>
+        </tr>`).join('')
+            : '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">Hali retsept ko\'rilmagan</td></tr>';
+    }
+
+    /* ════ AI ════ */
+    function openAiModal() { openModal('aiModal'); }
+    function setPeriod(p, el) {
+        S.aiPeriod = p;
+        document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('on'));
+        el.classList.add('on');
+    }
+    async function generateAiAdvice() {
+        const btn = document.querySelector('.ai-gen-btn'), label = document.getElementById('aiGenLabel'), result = document.getElementById('aiResult');
+        const age = document.getElementById('apAge').value, weight = document.getElementById('apWeight').value;
+        const height = document.getElementById('apHeight').value, gender = document.getElementById('apGender').value;
+        const goal = document.getElementById('apGoal').value, activity = document.getElementById('apActivity').value;
+        btn.classList.add('loading'); label.textContent = '⏳ Tahlil qilinmoqda…';
+        result.innerHTML = '<div class="step-loading"><div class="spinner"></div> Profilingiz tahlil qilinmoqda…</div>';
+        try {
+            const prompt = `Sen professional dietolog. Quyidagi ma'lumotlar asosida ${S.aiPeriod} tavsiya tayyorla:
+- Yosh: ${age}, Vazn: ${weight}kg, Bo'y: ${height}sm, Jins: ${gender}
+- Maqsad: ${goal}, Faollik: ${activity}
+- Bugungi iste'mol: ${getTodayTotal()} kcal
+- Mavjud mahsulotlar: ${S.pantry.join(', ') || "ko'rsatilmagan"}
+FAQAT JSON, boshqa matn yo'q:
+{"kunlik_kaloriya_norma":2000,"BMI":22.5,"tahlil":"tahlil matni","tavsiyalar":["1","2","3","4"],"menyu":[
+{"vaqt":"Nonushta","taom":"taom","kaloriya":400},{"vaqt":"Tushlik","taom":"taom","kaloriya":600},
+{"vaqt":"Kechki ovqat","taom":"taom","kaloriya":500},{"vaqt":"Oraliq","taom":"snack","kaloriya":200}]}`;
+            const res = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 2000, messages: [{ role: 'user', content: prompt }] })
+            });
+            const data = await res.json();
+            const text = (data.content || []).map(i => i.text || '').join('');
+            const ai = JSON.parse(text.replace(/```json\s*/gi, '').replace(/```/g, '').trim());
+            const menu = ai.menyu || [];
+            result.innerHTML = `
+<div style="margin-bottom:16px">
+    <div class="ai-sec-title">🎯 Kunlik kaloriya normasi</div>
+    <div style="display:flex;gap:12px;margin-bottom:8px">
+        <div style="flex:1;background:var(--bg);border-radius:10px;padding:14px;text-align:center;border:1px solid var(--border)">
+            <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--blue)">${ai.kunlik_kaloriya_norma}</div>
+            <div style="font-size:12px;color:var(--muted)">Kaloriya/kun</div>
+        </div>
+        ${ai.BMI ? `<div style="flex:1;background:var(--bg);border-radius:10px;padding:14px;text-align:center;border:1px solid var(--border)">
+            <div style="font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--green)">${ai.BMI}</div>
+            <div style="font-size:12px;color:var(--muted)">BMI</div>
+        </div>`: ''}
+    </div>
+</div>
+<div style="margin-bottom:16px">
+    <div class="ai-sec-title">📊 Tahlil</div>
+    <p class="ai-text" style="background:var(--bg);padding:14px;border-radius:10px;border:1px solid var(--border)">${ai.tahlil}</p>
+</div>
+<div style="margin-bottom:16px">
+    <div class="ai-sec-title">💡 Tavsiyalar</div>
+    ${(ai.tavsiyalar || []).map((t, i) => `<div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">${i + 1}</div>
+        <p class="ai-text" style="padding-top:3px">${t}</p>
+    </div>`).join('')}
+</div>
+${menu.length ? `<div>
+    <div class="ai-sec-title">🍽️ ${S.aiPeriod.charAt(0).toUpperCase() + S.aiPeriod.slice(1)} menyu</div>
+    <div class="ai-menu-grid">${menu.map(m => `<div class="ai-menu-item">
+        <div class="ai-menu-day">${m.vaqt || ''}</div>
+        <div class="ai-menu-meal">${m.taom}</div>
+        <div class="ai-menu-cal">🔥 ${m.kaloriya} kcal</div>
+    </div>`).join('')}</div>
+</div>`: ''}`;
+        } catch (e) {
+            result.innerHTML = `<div style="color:var(--muted);padding:16px;text-align:center">
+            <div style="font-size:40px;margin-bottom:8px">⚠️</div>
+            <p>Xatolik yuz berdi. Qaytadan urinib ko'ring.</p>
+            <p style="font-size:12px;margin-top:6px;color:var(--dim)">${e.message}</p>
+        </div>`;
+        }
+        btn.classList.remove('loading'); label.textContent = '✨ AI Tavsiya Olish';
+    }
+
+    /* ════ PROFILE ════ */
+    function loadProfileUI() {
+        if (S.profile.name) document.getElementById('pmName').value = S.profile.name;
+        document.getElementById('pmAge').value = S.profile.age || 25;
+        document.getElementById('pmWeight').value = S.profile.weight || 70;
+        document.getElementById('pmHeight').value = S.profile.height || 170;
+        document.getElementById('apAge').value = S.profile.age || 25;
+        document.getElementById('apWeight').value = S.profile.weight || 70;
+        document.getElementById('apHeight').value = S.profile.height || 170;
+    }
+    function openProfileModal() {
+        document.getElementById('pmStatRecipes').textContent = S.viewedRecipes;
+        document.getElementById('pmStatPantry').textContent = S.pantry.length;
+        document.getElementById('pmStatCal').textContent = getTodayTotal();
+        loadProfileUI(); openModal('profileModal');
+    }
+    function togglePref(el) { el.classList.toggle('on'); }
+    function saveProfile() {
+        S.profile.name = document.getElementById('pmName').value;
+        S.profile.age = parseInt(document.getElementById('pmAge').value) || 25;
+        S.profile.weight = parseInt(document.getElementById('pmWeight').value) || 70;
+        S.profile.height = parseInt(document.getElementById('pmHeight').value) || 170;
+        document.getElementById('apAge').value = S.profile.age;
+        document.getElementById('apWeight').value = S.profile.weight;
+        document.getElementById('apHeight').value = S.profile.height;
+        saveState(); closeModal('profileModal', null, true); showToast('✅ Profil saqlandi!');
+    }
+
+    /* ════ MODALS ════ */
+    function openModal(id) {
+        const el = document.getElementById(id);
+        el.style.display = 'flex';
+        requestAnimationFrame(() => el.classList.add('open'));
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id, event, force) {
+        if (!force && event && event.target !== document.getElementById(id)) return;
+        const el = document.getElementById(id);
+        el.classList.remove('open');
+        setTimeout(() => { el.style.display = 'none'; document.body.style.overflow = ''; }, 350);
+        if (id === 'cameraModal') stopCam();
+    }
+
+    /* ════ MOBILE NAV ════ */
+    function mobNav(view, idx) {
+        document.querySelectorAll('.bn-item').forEach((el, i) => el.classList.toggle('on', i === idx));
+        const sb = document.getElementById('sidebar');
+        if (view === 'scan') {
+            if (window.innerWidth <= 900) { document.getElementById('mainContent').style.display = 'none'; sb.style.display = 'flex'; }
+        } else {
+            sb.style.display = ''; document.getElementById('mainContent').style.display = '';
+            showResultsView(); renderRecipes();
+        }
+    }
+
+    /* ════ TOAST ════ */
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+        setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2500);
+    }
+
+    /* ════ HELPERS ════ */
+    function sid(s) { return s.replace(/[^a-zA-Z0-9]/g, '_'); }
+    function esc(s) { return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"'); }
+</script>
+
+</html>

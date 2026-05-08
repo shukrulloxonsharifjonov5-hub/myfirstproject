@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+    <meta name="theme-color" content="#0a0c14" />
+    <title>Osh Bo'lsin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/osh_bo'lsin/public/style.css" />
+</head>
+
+<body>
+
+    <!-- ══ SPLASH ══ -->
+    <div id="splash">
+        <div class="sp-emoji">🍲</div>
+        <div class="sp-title">Osh Bo'lsin</div>
+        <div class="sp-sub">Milliy taomlar platformasi</div>
+        <div class="sp-bar">
+            <div class="sp-fill"></div>
+        </div>
+    </div>
+
+    <!-- ══ AUTH ══ -->
+    <div id="authScreen" style="display:none">
+        <div class="auth-wrap">
+            <div class="auth-logo">🍲</div>
+            <h1 class="auth-title">Osh Bo'lsin</h1>
+            <p class="auth-sub">Shaxsiy ovqat rejalashtiruv platformasi</p>
+            <div class="auth-tabs">
+                <button class="auth-tab on" id="tabLogin" onclick="switchTab('login')">Kirish</button>
+                <button class="auth-tab" id="tabReg" onclick="switchTab('reg')">Ro'yxat</button>
+            </div>
+            <!-- Login -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="email@gmail.com"
+                        autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" id="loginPass" class="form-input" placeholder="••••••••"
+                        autocomplete="current-password" />
+                </div>
+                <div class="auth-err" id="loginErr"></div>
+                <button class="btn-primary" id="loginBtn" onclick="doLogin()">Kirish</button>
+                <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:12px">
+                    Hisob yo'qmi? <a href="#" onclick="switchTab('reg')"
+                        style="color:var(--blue);font-weight:700">Ro'yxatdan o'ting</a>
+                </p>
+            </div>
+            <!-- Register -->
+            <div id="regForm" style="display:none">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ism</label>
+                        <input type="text" id="regName" class="form-input" placeholder="Ismingiz" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" class="form-input" placeholder="email@gmail.com" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Parol (kamida 6 belgi)</label>
+                    <input type="password" id="regPass" class="form-input" placeholder="••••••••" />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Yosh</label>
+                        <input type="number" id="regAge" class="form-input" value="25" min="10" max="100" />
+                    </div>
+                    <div class="form-group">
+                        <label>Vazn (kg)</label>
+                        <input type="number" id="regWeight" class="form-input" value="70" />
+                    </div>
+                    <div class="form-group">
+                        <label>Bo'y (sm)</label>
+                        <input type="number" id="regHeight" class="form-input" value="170" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jins</label>
+                        <select id="regGender" class="form-input">
+                            <option value="erkak">Erkak</option>
+                            <option value="ayol">Ayol</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Maqsad</label>
+                        <select id="regGoal" class="form-input">
+                            <option>Sog'lom hayot</option>
+                            <option>Vazn kamaytirish</option>
+                            <option>Vazn oshirish</option>
+                            <option>Sport</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="auth-err" id="regErr"></div>
+                <button class="btn-primary" id="regBtn" onclick="doRegister()">Ro'yxatdan o'tish</button>
+                <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:12px">
+                    Hisobingiz bormi? <a href="#" onclick="switchTab('login')"
+                        style="color:var(--blue);font-weight:700">Kiring</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ MAIN APP ══ -->
+    <div id="mainApp" style="display:none">
+
+        <!-- HEADER -->
+        <header class="hdr">
+            <div class="hdr-in">
+                <a class="brand" href="#" onclick="showPage('home');return false">
+                    <span class="brand-ico">🍲</span>
+                    <div class="brand-txt">
+                        <span class="brand-name">Osh Bo'lsin</span>
+                        <span class="brand-sub">Milliy taomlar</span>
+                    </div>
+                </a>
+                <div class="hdr-search-box">
+                    <span class="search-ico">🔍</span>
+                    <input type="search" id="hdrSearch" class="hdr-search-inp" placeholder="Taom yoki mahsulot…"
+                        autocomplete="off" oninput="handleGlobalSearch(this.value)" />
+                    <button id="hdrClear" class="search-clear" onclick="clearSearch()" style="display:none">✕</button>
+                    <div class="search-drop" id="searchDrop"></div>
+                </div>
+                <div class="hdr-right">
+                    <nav class="desk-nav">
+                        <button class="nav-btn" onclick="showPage('home')" data-page="home">🏠 Bosh</button>
+                        <button class="nav-btn" onclick="showPage('plan')" data-page="plan">📅 Reja</button>
+                        <button class="nav-btn" onclick="showPage('tracker')" data-page="tracker">🔥 Kaloriya</button>
+                        <button class="nav-btn" onclick="showPage('recipes')" data-page="recipes">🍽️
+                            Retseptlar</button>
+                        <button class="nav-btn" onclick="showPage('stats')" data-page="stats">📊 Statistika</button>
+                        <button class="nav-btn" onclick="showPage('ai')" data-page="ai">🤖 AI</button>
+                    </nav>
+                    <button class="burger-btn" onclick="toggleSidebar()">☰</button>
+                    <div class="user-avatar" onclick="showPage('profile')" id="userAvatar">?</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sb-head">
+                <div class="sb-user">
+                    <div class="sb-avatar" id="sbAvatar">?</div>
+                    <div>
+                        <div class="sb-name" id="sbName">Yuklanmoqda…</div>
+                        <div class="sb-email" id="sbEmail"></div>
+                    </div>
+                </div>
+                <button class="sb-close" onclick="closeSidebar()">✕</button>
+            </div>
+            <nav class="sb-nav">
+                <button class="sb-item" onclick="showPage('home');closeSidebar()" data-page="home"><span>🏠</span> Bosh
+                    sahifa</button>
+                <button class="sb-item" onclick="showPage('plan');closeSidebar()" data-page="plan"><span>📅</span> Ovqat
+                    rejasi</button>
+                <button class="sb-item" onclick="showPage('tracker');closeSidebar()" data-page="tracker"><span>🔥</span>
+                    Kaloriya tracker</button>
+                <button class="sb-item" onclick="showPage('recipes');closeSidebar()"
+                    data-page="recipes"><span>🍽️</span> Barcha retseptlar</button>
+                <button class="sb-item" onclick="showPage('stats');closeSidebar()" data-page="stats"><span>📊</span>
+                    Statistika</button>
+                <button class="sb-item" onclick="showPage('scanner');closeSidebar()" data-page="scanner"><span>📷</span>
+                    Kamera skaner</button>
+                <button class="sb-item" onclick="showPage('ai');closeSidebar()" data-page="ai"><span>🤖</span> AI
+                    Maslahat</button>
+                <button class="sb-item" onclick="showPage('profile');closeSidebar()" data-page="profile"><span>👤</span>
+                    Profilim</button>
+            </nav>
+            <div class="sb-footer">
+                <button class="sb-logout" onclick="doLogout()">🚪 Hisobdan chiqish</button>
+            </div>
+        </aside>
+
+        <!-- PAGES -->
+        <main class="page-wrap" id="pageWrap">
+
+            <!-- HOME -->
+            <div class="page" id="page-home">
+                <!-- Carousel -->
+                <div class="carousel-box" id="carouselBox">
+                    <div class="car-track" id="carTrack"></div>
+                    <button class="car-arr left" onclick="carNav(-1)">&#8592;</button>
+                    <button class="car-arr right" onclick="carNav(1)">&#8594;</button>
+                    <div class="car-dots" id="carDots"></div>
+                </div>
+                <!-- Today bar -->
+                <div class="today-bar">
+                    <div class="today-item" onclick="showPage('tracker')">
+                        <span class="today-ico">🔥</span>
+                        <div>
+                            <div class="today-val" id="todayKcal">0</div>
+                            <div class="today-lbl">kcal bugun</div>
+                        </div>
+                    </div>
+                    <div class="today-sep"></div>
+                    <div class="today-item" onclick="showPage('plan')">
+                        <span class="today-ico">🎯</span>
+                        <div>
+                            <div class="today-val" id="todayGoal">2000</div>
+                            <div class="today-lbl">kcal norma</div>
+                        </div>
+                    </div>
+                    <div class="today-sep"></div>
+                    <div class="today-item">
+                        <span class="today-ico">📊</span>
+                        <div>
+                            <div class="today-val" id="todayPct">0%</div>
+                            <div class="today-lbl">bajarildi</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sections -->
+                <div class="section">
+                    <div class="sec-head">
+                        <h2 class="sec-title">📅 Bugungi reja</h2><button class="sec-btn"
+                            onclick="showPage('plan')">Barchasi →</button>
+                    </div>
+                    <div id="homePlanPreview" class="plan-preview"></div>
+                </div>
+                <div class="section">
+                    <div class="sec-head">
+                        <h2 class="sec-title">⭐ Tavsiya etilgan</h2><button class="sec-btn"
+                            onclick="showPage('recipes')">Barchasi →</button>
+                    </div>
+                    <div class="h-scroll" id="featuredRow"></div>
+                </div>
+                <div class="section">
+                    <div class="sec-head">
+                        <h2 class="sec-title">🇺🇿 O'zbek taomlar</h2>
+                    </div>
+                    <div class="h-scroll" id="uzbekRow"></div>
+                </div>
+                <div class="section">
+                    <div class="sec-head">
+                        <h2 class="sec-title">🌍 Dunyo taomlari</h2>
+                    </div>
+                    <div class="h-scroll" id="worldRow"></div>
+                </div>
+            </div>
+
+            <!-- PLAN -->
+            <div class="page" id="page-plan" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">📅 Ovqat Rejasi</h1>
+                    <p class="page-sub">AI yordamida kunlik ovqat rejangizni tuzing</p>
+                </div>
+                <div class="plan-profile-card" id="planProfileCard"></div>
+                <button class="btn-ai" id="genPlanBtn" onclick="generateMealPlan()">✨ AI bugungi reja tuzib ber</button>
+                <div id="mealPlanResult"></div>
+            </div>
+
+            <!-- TRACKER -->
+            <div class="page" id="page-tracker" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">🔥 Kaloriya Tracker</h1>
+                    <p class="page-sub">Bugun nima iste'mol qildingiz?</p>
+                </div>
+                <!-- Ring -->
+                <div class="ring-wrap">
+                    <svg class="cal-ring" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="#e8eaf0" stroke-width="10" />
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="10"
+                            stroke-dasharray="326.7" stroke-dashoffset="326.7" id="ringFill" stroke-linecap="round"
+                            transform="rotate(-90 60 60)" />
+                    </svg>
+                    <div class="ring-text">
+                        <div class="ring-val" id="ringVal">0</div>
+                        <div class="ring-lbl">kcal</div>
+                    </div>
+                </div>
+                <!-- Macros -->
+                <div class="macros-row">
+                    <div class="macro-card">
+                        <div class="macro-val" id="mProt">0g</div>
+                        <div class="macro-lbl">💪 Oqsil</div>
+                    </div>
+                    <div class="macro-card">
+                        <div class="macro-val" id="mFat">0g</div>
+                        <div class="macro-lbl">🧈 Yog'</div>
+                    </div>
+                    <div class="macro-card">
+                        <div class="macro-val" id="mCarb">0g</div>
+                        <div class="macro-lbl">🌾 Uglevod</div>
+                    </div>
+                </div>
+                <!-- Add food -->
+                <div class="add-box">
+                    <div class="add-row">
+                        <div class="add-search-wrap">
+                            <input type="text" id="foodSearch" class="add-inp" placeholder="Mahsulot qidiring…"
+                                autocomplete="off" oninput="searchFood(this.value)" />
+                            <div class="food-drop" id="foodDrop"></div>
+                        </div>
+                        <input type="number" id="foodAmount" class="amount-inp" value="100" min="1" placeholder="g" />
+                        <button class="btn-add" onclick="addFoodEntry()">+ Qo'sh</button>
+                    </div>
+                </div>
+                <!-- Log -->
+                <div class="log-sec">
+                    <div class="log-head">
+                        <h3 class="log-title">Bugungi jurnal</h3><button class="btn-clear-sm"
+                            onclick="clearTodayLog()">Tozalash</button>
+                    </div>
+                    <div id="todayLog" class="log-list">
+                        <div class="log-empty">Hali hech narsa qo'shilmagan 🍽️</div>
+                    </div>
+                </div>
+                <!-- Week chart -->
+                <div class="week-sec">
+                    <h3 class="log-title" style="margin-bottom:12px">📈 Haftalik ko'rinish</h3>
+                    <div class="week-chart" id="weekChart"></div>
+                </div>
+            </div>
+
+            <!-- RECIPES -->
+            <div class="page" id="page-recipes" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">🍽️ Barcha Retseptlar</h1>
+                </div>
+                <div class="filter-bar">
+                    <div class="filter-search-wrap">
+                        <span>🔍</span>
+                        <input type="search" id="recipeSearch" class="filter-search" placeholder="Retsept qidirish…"
+                            oninput="filterRecipes()" />
+                    </div>
+                    <select class="filter-sel" id="countryFilter" onchange="filterRecipes()">
+                        <option value="">Barcha davlatlar</option>
+                        <option>O'zbekiston</option>
+                        <option>Italiya</option>
+                        <option>Hindiston</option>
+                        <option>Tailand</option>
+                        <option>Marokash</option>
+                        <option>Fransiya</option>
+                        <option>Tunis</option>
+                        <option>Ukraina</option>
+                    </select>
+                    <select class="filter-sel" id="sortFilter" onchange="filterRecipes()">
+                        <option value="name">Nomi bo'yicha</option>
+                        <option value="cal">Kaloriya bo'yicha</option>
+                        <option value="time">Vaqt bo'yicha</option>
+                    </select>
+                </div>
+                <div class="recipes-grid" id="recipesGrid"></div>
+            </div>
+
+            <!-- STATS -->
+            <div class="page" id="page-stats" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">📊 Statistika</h1>
+                </div>
+                <div class="period-tabs">
+                    <button class="period-tab on" onclick="setStatsPeriod('week',this)">Hafta</button>
+                    <button class="period-tab" onclick="setStatsPeriod('month',this)">Oy</button>
+                </div>
+                <div class="stats-cards-row" id="statsCards"></div>
+                <div class="chart-wrap">
+                    <h3 class="log-title" style="margin-bottom:12px">📈 Kaloriya grafigi</h3>
+                    <div class="stats-chart" id="statsChart"></div>
+                </div>
+                <div class="day-detail" id="dayDetail" style="display:none">
+                    <h3 class="log-title" id="dayDetailTitle" style="margin-bottom:10px"></h3>
+                    <div id="dayDetailList"></div>
+                </div>
+            </div>
+
+            <!-- SCANNER -->
+            <div class="page" id="page-scanner" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">📷 Kamera Skaner</h1>
+                    <p class="page-sub">Mahsulotni kameraga ko'rsating — AI aniqlaydi</p>
+                </div>
+                <div class="scanner-wrap">
+                    <div class="scanner-box">
+                        <video id="scanVideo" autoplay playsinline muted></video>
+                        <div class="scan-frame"></div>
+                    </div>
+                    <canvas id="scanCanvas" style="display:none"></canvas>
+                    <div class="scan-result" id="scanResult"></div>
+                    <div class="scan-btns" id="scanBtns" style="display:none">
+                        <button class="btn-scan" id="scanBtn" onclick="takeScan()">📸 Skanerlash</button>
+                        <button class="btn-scan-stop" onclick="stopScanner()">⏹ To'xtatish</button>
+                    </div>
+                    <button class="btn-primary" onclick="startScanner()" id="startScanBtn">📷 Kamerani yoqish</button>
+                </div>
+            </div>
+
+            <!-- AI -->
+            <div class="page" id="page-ai" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">🤖 AI Maslahat</h1>
+                    <p class="page-sub">Profilingizga asoslanib shaxsiy tavsiyalar</p>
+                </div>
+                <div class="ai-opts">
+                    <button class="ai-opt on" data-period="kunlik" onclick="setAiPeriod(this)">Kunlik</button>
+                    <button class="ai-opt" data-period="haftalik" onclick="setAiPeriod(this)">Haftalik</button>
+                    <button class="ai-opt" data-period="oylik" onclick="setAiPeriod(this)">Oylik</button>
+                </div>
+                <button class="btn-ai" id="aiGenBtn" onclick="generateAiAdvice()">✨ Tavsiya olish</button>
+                <div id="aiResult" style="margin-top:16px"></div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="page" id="page-profile" style="display:none">
+                <div class="page-hdr">
+                    <h1 class="page-title">👤 Profilim</h1>
+                </div>
+                <div class="profile-top">
+                    <div class="profile-ava" id="profileAva">?</div>
+                    <div class="profile-name" id="profileName">Yuklanmoqda…</div>
+                    <div class="profile-email" id="profileEmail"></div>
+                </div>
+                <div class="profile-stats" id="profileStats"></div>
+                <div class="profile-form">
+                    <h3 class="form-sec-title">Shaxsiy ma'lumotlar</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label>Ism</label><input type="text" id="pfName" class="form-input" />
+                        </div>
+                        <div class="form-group"><label>Yosh</label><input type="number" id="pfAge" class="form-input" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Vazn (kg)</label><input type="number" id="pfWeight"
+                                class="form-input" /></div>
+                        <div class="form-group"><label>Bo'y (sm)</label><input type="number" id="pfHeight"
+                                class="form-input" /></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Jins</label>
+                            <select id="pfGender" class="form-input">
+                                <option value="erkak">Erkak</option>
+                                <option value="ayol">Ayol</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Faollik</label>
+                            <select id="pfActivity" class="form-input">
+                                <option>Past</option>
+                                <option>O'rta</option>
+                                <option>Yuqori</option>
+                            </select>
+                        </div>
+                    </div>
+                    <h3 class="form-sec-title">Maqsad</h3>
+                    <div class="chip-group" id="goalChips">
+                        <button class="chip" onclick="toggleChip(this,'goal')" data-val="Sog'lom hayot">🥗 Sog'lom
+                            hayot</button>
+                        <button class="chip" onclick="toggleChip(this,'goal')" data-val="Vazn kamaytirish">⚖️ Vazn
+                            kamaytirish</button>
+                        <button class="chip" onclick="toggleChip(this,'goal')" data-val="Vazn oshirish">💪 Vazn
+                            oshirish</button>
+                        <button class="chip" onclick="toggleChip(this,'goal')" data-val="Sport">🏃 Sport</button>
+                    </div>
+                    <h3 class="form-sec-title">🚫 Allergiyalar</h3>
+                    <div class="chip-group" id="allergyChips">
+                        <button class="chip" onclick="toggleChip(this,'allergy')" data-val="Yong'oq">🥜 Yong'oq</button>
+                        <button class="chip" onclick="toggleChip(this,'allergy')" data-val="Sut">🥛 Sut</button>
+                        <button class="chip" onclick="toggleChip(this,'allergy')" data-val="Gluten">🌾 Gluten</button>
+                        <button class="chip" onclick="toggleChip(this,'allergy')" data-val="Baliq">🐟 Baliq</button>
+                        <button class="chip" onclick="toggleChip(this,'allergy')" data-val="Tuxum">🥚 Tuxum</button>
+                    </div>
+                    <button class="btn-primary" onclick="saveProfile()" style="margin-top:20px">✓ Saqlash</button>
+                </div>
+                <div style="text-align:center;margin-top:20px;padding-bottom:40px">
+                    <button class="btn-logout" onclick="doLogout()">🚪 Hisobdan chiqish</button>
+                </div>
+            </div>
+
+        </main><!-- page-wrap -->
+
+        <!-- BOTTOM NAV -->
+        <nav class="bot-nav">
+            <button class="bn" onclick="showPage('home')" data-page="home"><span class="bn-ic">🏠</span><span
+                    class="bn-lb">Bosh</span></button>
+            <button class="bn" onclick="showPage('plan')" data-page="plan"><span class="bn-ic">📅</span><span
+                    class="bn-lb">Reja</span></button>
+            <button class="bn" onclick="showPage('tracker')" data-page="tracker"><span class="bn-ic">🔥</span><span
+                    class="bn-lb">Kaloriya</span></button>
+            <button class="bn" onclick="showPage('recipes')" data-page="recipes"><span class="bn-ic">🍽️</span><span
+                    class="bn-lb">Retsept</span></button>
+            <button class="bn" onclick="showPage('profile')" data-page="profile"><span class="bn-ic">👤</span><span
+                    class="bn-lb">Profil</span></button>
+        </nav>
+
+    </div><!-- mainApp -->
+
+    <!-- RECIPE MODAL -->
+    <div class="modal-bg" id="recipeModal" style="display:none" onclick="closeRecipeModal(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeRecipeModal(null,true)">✕</button>
+            <div class="modal-scroll" id="recipeModalContent"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
